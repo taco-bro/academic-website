@@ -3,83 +3,86 @@ title: 'Research'
 date: 2024-05-19
 
 design:
-  # Section spacing
   spacing: '2rem'
 
+math: true
+hide_date: true
+reading_time: false
 share: false
 pager: false
-# show_date: false
-# backlinks: false
-
 commentable: true
 ---
 
-## <font size=5>Thermoacoustic Instabilities in Clean Combustion Systems</font>
-### <font size=3>Introduction</font>
-<font size=3>
-Hydrogen, recognized as a promising alternative decarbonized fuel, has received considerable attention. However, the shift from natural gas to hydrogen in modern well-established gas turbines, which rely on lean premixed combustion to reduce NOx emissions, increases the risk of flashback, potentially causing catastrophic damage to the structure. This necessitates alternative strategies to enable safe and stable hydrogen combustion. The micro-mix concept has recently gained renewed attention for the burning of pure hydrogen. Instead of achieving a fully premixed fuel-air mixture far upstream of the flame, this strategy involves injecting fuel near the exit of the burner, allowing for rapid mixing with the incoming air flow. However, this leads to insufficient mixing and is thus often referred to as a partially premixed (or technically premixed) system since the non-uniformity of the equivalence ratio is still present at the flame. Understanding how flames respond under these conditions is critical for the development of next-generation, carbon-free gas turbines. In particular, fluctuations in the equivalence ratio -- closely linked to velocity fluctuations and strongly influenced by burner design -- play a central role in flame dynamics. Studying this coupling is therefore essential to improving the stability and safety of hydrogen combustion systems. 
-</font>
+## Thermoacoustic Instabilities in Clean Combustion Systems
 
-### <font size=3>Mode conversion: acoustic to equivalence ratio fluctuation</font>
-![<font size=3>mode conversion in a partially premixed burner</font>](/uploads/Images/GenerationOfEQR.png)
+### Introduction
 
-<font size=3>
-The generation of equivalence ratio fluctuations arises from the oscillations in the flow rate of both fuel ($m_f$) and air ($m_a$). This relation can be derived by linearizing the definition of equivalence ratio
+Hydrogen, recognized as a promising carbon-free fuel, has received considerable attention in power generation and propulsion. However, transitioning from natural gas to hydrogen in modern gas turbines—which rely on lean premixed combustion to reduce {{< math >}}$\mathrm{NO}_x${{< /math >}} emissions—substantially increases the risk of flashback and structural damage.
+
+To enable safe and stable pure-hydrogen combustion, the **micro-mix** concept injects fuel close to the burner exit for rapid local mixing with the incoming airflow. Because mixing occurs over a short distance, non-uniformities in the equivalence ratio persist at the flame front, creating a partially premixed (technically premixed) configuration. Understanding how flames respond under these conditions—particularly how equivalence ratio fluctuations couple with velocity perturbations and burner impedance—is essential for designing stable next-generation carbon-free gas turbines.
+
+### Mode Conversion: Acoustic to Equivalence Ratio Fluctuation
+
+<figure class="research-figure">
+  <div class="research-canvas">
+    <img src="/uploads/Images/GenerationOfEQR.png" alt="Schematic of acoustic-to-equivalence-ratio mode conversion in a partially premixed hydrogen burner" loading="lazy" />
+  </div>
+  <figcaption><strong>Fig. 1.</strong> Schematic of equivalence ratio fluctuation generation in a partially premixed hydrogen burner.</figcaption>
+</figure>
+
+Equivalence ratio fluctuations arise from oscillations in the mass flow rates of both fuel ({{< math >}}$m_f${{< /math >}}) and air ({{< math >}}$m_a${{< /math >}}). Linearizing the definition of the equivalence ratio yields:
+
+<div class="research-equation">
+{{< math >}}
 $$
- \frac{{\phi}^\prime}{\bar{\phi}} \approx \frac{{m}_f^\prime}{\overline{{m}}_f} - \frac{{{m}}_a^\prime}{\overline{{m}}_a} \approx \frac{{u}_f^\prime}{\bar{u}_f} - \frac{{u}_a^\prime}{\bar{u}_a}
+\frac{\phi'}{\bar{\phi}} \approx \frac{m_f'}{\bar{m}_f} - \frac{m_a'}{\bar{m}_a} \approx \frac{u_f'}{\bar{u}_f} - \frac{u_a'}{\bar{u}_a}
 $$
-where $\phi$ is the equivalence ratio just downstream of the fuel injection point, $u_f$ denotes the fuel injection velocity, and $u_a$ is the airflow velocity immediately upstream of the fuel injection. Acoustic oscillations generate velocity perturbations in the air stream, leading to corresponding variations in the air mass flow rate. If the fuel supply is not choked, pressure oscillations at the injection point can also modulate the fuel mass flow rate. These combined effects give rise to temporal fluctuations in the equivalence ratio, forming the basis of the mode conversion mechanism in partially premixed systems. 
-</font>
-
-<!-- ### <font size=3>External forcing flame dynamics</font>
-
-<font size=3>
-A single-nozzle micromix burner subjected to acoustic excitation at 200 Hz:
-</font>
-
-<p align="center">
-<div style="display:grid; grid-template-columns:1fr 1fr; gap:2px;">
-  {{< video src="Micromix_200Hz.mp4" controls="yes" >}}
-  {{< video src="Micromix_200Hz_SI.mp4" controls="yes" >}}
+{{< /math >}}
 </div>
-</p>
 
-<font size=3>
-A multi-nozzle micromix burner subjected to acoustic excitation at 1.4 kHz:
-</font>
-<p align="center">
-{{< video src="MultiNozzle_1400Hz.mp4" controls="yes" >}}
-</p> -->
+where {{< math >}}$\phi${{< /math >}} is the equivalence ratio just downstream of the fuel injection point, {{< math >}}$u_f${{< /math >}} denotes the fuel injection velocity, and {{< math >}}$u_a${{< /math >}} is the airflow velocity immediately upstream of fuel injection. Acoustic oscillations induce velocity perturbations in the air stream and corresponding variations in air mass flow rate. When the fuel supply is non-stiff (unchoked), pressure oscillations at the injection point also modulate the fuel mass flow rate. Together, these mechanisms govern acoustic-to-equivalence-ratio mode conversion in partially premixed systems.
 
-### <font size=3>Self-excited oscillations</font>
-<font size=3>
-Self-excited oscillation snapshot (OH*) in a multi-nozzle micromix burner:
-</font>
-<p align="center">
-{{< video src="Oscillations.mp4" controls="yes" >}}
-</p>
-<!-- <font size=3>
-Quasi-periodic oscillation:
-</font>
+<!--
+### External Forcing Flame Dynamics
 
-<!-- ![<font size=3>Quasi_Period_Oscillations</font>](/uploads/Images/Quasi_Period_Oscillations.png) --> -->
+A single-nozzle micro-mix burner subjected to acoustic excitation at 200 Hz:
+- Micromix_200Hz.mp4
+- Micromix_200Hz_SI.mp4
 
-### <font size=3>Flame front kinematic</font>
-<font size=3>
-Mie scattering (10kHz):
-</font>
-<!-- <p align="center">
-{{< video src="Mie_Scattering.mp4" width="half" controls="yes" >}}
-</p> -->
-<font size=3>
-Instantaneous flame front definition:
-</font>
+A multi-nozzle micro-mix burner subjected to acoustic excitation at 1.4 kHz:
+- MultiNozzle_1400Hz.mp4
+-->
 
-![<font size=3>Quasi_Period_Oscillations</font>](/uploads/Images/Mie_FlowChart.png)
+### Self-Excited Oscillations
 
+High-speed {{< math >}}$\mathrm{OH}^*${{< /math >}} chemiluminescence imaging captures the unsteady heat release dynamics during self-excited thermoacoustic oscillations in a multi-nozzle micro-mix hydrogen burner:
 
-<!-- ## <font size=5>Fundamental Research in Equivalence Ratio Fluctuations</font>
-### <font size=3>Introduction</font>
-<font size=3>
-Both velocity and equivalence ratio fluctuations play a critical role in unsteady heat release, which can trigger thermoacoustic instability. This form of instability arises from the two-way coupling between acoustic waves and unsteady heat release, leading to large-amplitude pressure oscillations and, in severe cases, catastrophic hardware failure. However, isolated influence between velocity and equivalence ratio fluctuations on flame dynamics is difficult to distinguish, as velocity and equivalence ratio fluctuation are inherently coupled. To address this challenge, it is essential to investigate flame behavior under well-controlled equivalence ratio perturbations. Such studies not only clarify how flames respond to these fluctuations but also provide valuable insights into the nonlinear dynamics governing combustion stability.
-</font> -->
+<figure class="research-media">
+  <div class="research-video-wrap">
+    {{< video src="Oscillations.mp4" controls="yes" >}}
+  </div>
+  <figcaption><strong>Video 1.</strong> Self-excited oscillation snapshot (OH* chemiluminescence) in a multi-nozzle micro-mix burner.</figcaption>
+</figure>
+
+<!--
+Quasi-periodic oscillation figure reserved for future addition:
+/uploads/Images/Quasi_Period_Oscillations.png
+-->
+
+### Instantaneous Flame-Front Kinematics
+
+High-speed Mie scattering diagnostics (10 kHz, {{< math >}}$\mathrm{SiO}_2${{< /math >}} seeding, 532 nm laser) are used to extract instantaneous flame fronts and quantify flame-surface kinematics:
+
+<figure class="research-figure">
+  <div class="research-canvas">
+    <img src="/uploads/Images/Mie_FlowChart.png" alt="Image-processing pipeline for instantaneous flame front extraction from 10 kHz Mie scattering measurements" loading="lazy" />
+  </div>
+  <figcaption><strong>Fig. 2.</strong> Instantaneous flame-front extraction pipeline from 10 kHz Mie scattering images.</figcaption>
+</figure>
+
+<!--
+Reserved video: Mie_Scattering.mp4
+
+Reserved section: Fundamental Research in Equivalence Ratio Fluctuations
+Both velocity and equivalence ratio fluctuations play a critical role in unsteady heat release, which can trigger thermoacoustic instability.
+-->

@@ -9,22 +9,22 @@ main:
     weight: 10
   - name: Papers
     url: /#papers
-    weight: 11
+    weight: 15
   # - name: Talks
   #   url: /#talks
-  #   weight: 12
+  #   weight: 16
   # - name: News
   #   url: /#news
-  #   weight: 13
-  - name: Experience
-    url: experience/
-    weight: 20
-  - name: Notes
-    url: notes/
-    weight: 30
+  #   weight: 17
   - name: Research
     url: research/
+    weight: 20
+  - name: Experience
+    url: experience/
     weight: 30
+  - name: Notes
+    url: notes/
+    weight: 40
   # - name: Teaching
   #   url: teaching/
-  #   weight: 40
+  #   weight: 50
