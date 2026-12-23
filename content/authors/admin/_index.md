@@ -25,37 +25,40 @@ role: PhD Student
 # Organizations/Affiliations to display in Biography blox
 organizations:
   - name: The Hong Kong Polytechnic University (PolyU)
-    url: https://https://www.polyu.edu.hk/
+    url: https://www.polyu.edu.hk/
 
 # Social network links
 # Need to use another icon? Simply download the SVG icon to your `assets/media/icons/` folder.
 profiles:
-  - icon: at-symbol
-    url: ''
-    # http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&email=JhcUFRUUExUTZktHT0oIVVNVUkNFTghDQlMIRUg
-    label: E-mail Me
-  - icon: brands/weixin
-    url: ''
-    label: V Me
+  # - icon: at-symbol
+  #   url: ''
+  #   label: E-mail Me
+  # - icon: brands/weixin
+  #   url: ''
+  #   label: V Me
   # - icon: brands/x
   #   url: https://twitter.com/GetResearchDev
   # - icon: brands/instagram
   #   url: https://www.instagram.com/
-  # - icon: brands/github
-  #   url: https://github.com/taco-bro
+  - icon: brands/github
+    url: https://github.com/taco-bro
+    label: GitHub
   # - icon: brands/linkedin
   #   url: https://www.linkedin.com/
   - icon: academicons/google-scholar
     url: 'https://scholar.google.com/citations?user=WCrgtjoAAAAJ&hl=en'
+    label: Google Scholar
   - icon: academicons/researchgate
     url: https://www.researchgate.net/profile/Weiyuan-Liang/
+    label: ResearchGate
   - icon: academicons/orcid
     url: https://orcid.org/0009-0004-6232-9765
+    label: ORCID
 
 interests:
   - Combustion Instability
   - Fluid Mechanics
-  - Acoustic
+  - Acoustics
 
 education:
   # - area: PhD Artificial Intelligence
@@ -88,6 +91,10 @@ education:
     #   - Advanced Computational Fluid Mechanics
     #   - Aeroacoustics
     #   - Continuum Mechanics
+  - area: PhD
+    institution: The Hong Kong Polytechnic University (PolyU)
+    date_start: ''
+    date_end: ''
   - area: M.Eng Mechanics
     institution: Southern University of Science and Technology
     date_start: 2023-09-01
@@ -96,11 +103,11 @@ education:
       GPA: 3.52/4.0
 
       Awards included:
-      - Outstanding PostGraduate Student (2023 - 2024)
-      - Outstanding Teaching Assistant (2025) 
+      - Outstanding Postgraduate Student (2023 - 2024)
+      - Outstanding Teaching Assistant (2025)
       - Excellent Student Cadre (2025)
 
-      Teaching Asistant included:
+      Teaching Assistant:
       - MAE203 Theoretical Mechanics (undergraduate course, instructor: Prof. Kefu Huang), Fall 2023
       - MAE209 Foundations of Engineering Mathematics (undergraduate course, instructor: Prof. Dong Yang), Fall 2024
 
@@ -229,10 +236,10 @@ skills:
 
 ## About Me
 
-Weiyuan is currently a PhD student at PolyU. His research interests include combustion instability (thermoacoustic instability), fluid mechanics and acoustic (e.g. generation and propagation of acoustic in internal flow). The current research activities are focused on thermoacoustic instabilities, particularly on fundamental problems that arise out of the development of clean combustion systems or utilization of alternative fuels (e.g. hydrogen). 
+Weiyuan is currently a PhD student at PolyU. His research interests include combustion instability (thermoacoustic instability), fluid mechanics, and acoustics (e.g., generation and propagation of acoustics in internal flows). His current research focuses on thermoacoustic instabilities, particularly fundamental problems arising from the development of clean combustion systems and the utilization of alternative fuels such as hydrogen.
 
 <!-- Weiyuan received his Bachelor’s degree from Huazhong University of Science and Technology (HUST), China, in 2022. In September 2023, he joined the research group of Prof. Dong Yang at Southern University of Science and Technology (SUSTech), where he began his research on flame transfer functions in pure hydrogen combustion. After completing his Master's degree at SUSTech, he joined the Prof. Yu Guan's group at The Hong Kong Polytechnic University (PolyU).  -->
 
-Weiyuan has hands-on experience in optical diagnostics and flow velocimetry method. He has also conducted theoretical and numerical research on flame-front kinematics based on G-equation. He also interested in unsteady flow physics, especially the role of thermal-diffusive instabilities in shaping the thermoacoustic response and burning velocity of lean hydrogen flames. 
+Weiyuan has hands-on experience in optical diagnostics and flow velocimetry methods. He has also conducted theoretical and numerical research on flame-front kinematics based on the G-equation. He is also interested in unsteady flow physics, especially the role of thermal-diffusive instabilities in shaping the thermoacoustic response and burning velocity of lean hydrogen flames.
 
-Appreciate the beauty of fluid, acoustic and combustion !!!
+Appreciate the beauty of fluids, acoustics, and combustion!

@@ -8,23 +8,14 @@ appearance:
   mode: system
   color: emerald
 
-# SEO
-# marketing:
-#   seo:
-#     site_type: Person
-#     local_business_type: ''
-#     org_name: ''
-#     description: 'The highly-customizable Hugo Academic theme powered by Hugo Blox Builder. Easily create your personal academic website.'
-#     twitter: 'GetResearchDev'
-#   analytics:
-#     google_analytics: ''
-#     baidu_tongji: ''
-#     plausible: ''
-#     fathom: ''
-#     pirsch: ''
-#   verification:
-#     google: ''
-#     baidu: ''
+# SEO & Analytics
+marketing:
+  seo:
+    site_type: Person
+    org_name: 'The Hong Kong Polytechnic University (PolyU)'
+    description: 'Weiyuan Liang — PhD student at The Hong Kong Polytechnic University (PolyU). Research on thermoacoustic instabilities, hydrogen combustion dynamics, acoustics, and fluid mechanics.'
+  analytics:
+    microsoft_clarity: 'svm81ytor4'
 
 # Site header
 header:
@@ -56,9 +47,9 @@ locale:
 # Site features
 features:
   math:
-    enable: ture
+    enable: true
   privacy_pack:
-    enable: ture
+    enable: true
   comment:
     # Choose a provider: giscus, disqus, commento, or '' to disable commenting
     provider: giscus
@@ -79,7 +70,3 @@ features:
       # If you self-host Commento, enter your custom Commento URL here.
       url: ''
 
-# Dara Analytic
-marketing:
-  analytics:
-    microsoft_clarity: 'svm81ytor4'

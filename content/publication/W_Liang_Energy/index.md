@@ -11,7 +11,7 @@ authors:
 # - "Equal contribution"
 # - "Equal contribution"
 date: "2026-03-15T00:00:00Z"
-doi: "https://doi.org/10.1016/j.energy.2026.140827"
+doi: "10.1016/j.energy.2026.140827"
 
 # Schedule page publish date (NOT publication's date).
 publishDate: "2026-03-15T00:00:00Z"
