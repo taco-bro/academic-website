@@ -406,7 +406,8 @@ html.dark .research-canvas {
 }
 
 .research-video-wrap {
-  max-width: 720px;
+  width: fit-content;
+  max-width: min(100%, 720px);
   margin: 0 auto;
   overflow: hidden;
   border-radius: 0.75rem;
@@ -422,9 +423,11 @@ html.dark .research-video-wrap {
 
 .prose .research-video-wrap video {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  max-height: 440px;
   height: auto;
-  margin: 0;
+  margin: 0 auto;
 }
 
 .prose .research-figure figcaption,
