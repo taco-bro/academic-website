@@ -33,10 +33,10 @@
 - **标题与语义层级**：
   - 导航栏 Brand：`Weiyuan Liang | Thermoacoustic and flow physics`（保持精炼，避免在窄屏折行成多行拥挤块）。
   - 页面内容严格使用标准 Markdown `##` / `###` 层级，保持清晰字重与上下留白比例。
-- **正文可读性**：
-  - 英文长文段落行高保持 `1.65–1.75`，单栏最大阅读宽度控制在 `65–75ch`。
+- **正文可读性与单页字号比例**：
+  - 覆写 `blox-tailwind` 在单页模板中默认偏大的 `lg:prose-xl`（`20px` 正文 / `36px` 二级标题），统一收紧为克制的学术阅读尺度：页面主标题 `1.55–1.9rem`、正文 `0.96rem`（行高 `1.72`，单栏宽度 `74ch`）、`H2` `1.28rem`、`H3` `1.06rem`，兼顾科研长文、公式与笔记扫读效率。
   - 论文列表（`citation` 视图）自动高亮作者本人（`highlight_name: true`），期刊名斜体，PDF / DOI / Poster 等附件按钮风格统一、可一键点击。
-  - Notes 页面资源链接统一使用语义化 `.note-list` / `.note-item` / `.note-pill` 胶囊标签（`PDF`、`Note`、`Code`、`CP`、`Analytical Solution`），支持深浅双模式与移动端自适应换行。
+  - Notes 页面保持**扁平单列表、不过度细分分类**，使用语义化 `.note-list` / `.note-item` / `.note-pill` 胶囊标签（`PDF`、`Note`、`Code`、`CP`、`Analytical Solution`），字号紧凑（标题 `0.94rem`、胶囊 `0.75rem`），支持深浅双模式与移动端自适应换行。
 
 ## 4. 布局、间距与页面节奏
 

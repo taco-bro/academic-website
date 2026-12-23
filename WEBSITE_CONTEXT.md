@@ -63,7 +63,7 @@
   3. `Talks and Conference Presentations`（`collection`，`view: citation`，来源 `content/presentations/`）
 - `authors/admin/_index.md`：个人简介、头衔、机构、社交链接、研究兴趣、教育经历、技能、爱好与 `avatar.jpg`。
 - `experience.md`：履历页（`resume-experience` 教育经历优先 + `resume-skills` 隐藏百分比）。
-- `notes.md`：按主题分组的科研与课程笔记清单（Combustion & Flame Kinematics / Acoustics & Aeroacoustics / Numerical Methods & Applied Mathematics，采用语义化 `.note-list` 与胶囊标签直链 `static/uploads/` PDF 及代码仓库，开启评论）。
+- `notes.md`：单列精简版科研与课程笔记清单（不细分多层分类，保持单屏高扫读效率，采用 `.note-list` 与胶囊标签直链 `static/uploads/` PDF 及代码仓库，开启评论）。
 - `research.md`：研究方向长文介绍，包含带浅色画布容器的学术机理图、KaTeX `{{< math >}}` 数学公式与响应式 `{{< video >}}` 实验视频（开启评论）。
 - `publication/`：期刊论文与工作论文（目前 3 篇：*Energy* 2026、*Proceedings of the Combustion Institute* 2026、Working Paper；已统一使用纯 DOI 编号）。
 - `presentations/`：会议报告与学术海报（目前 3 篇：ASPACC 2025、TP 2025 Summer School Poster、41st International Symposium on Combustion WIPP 2026）。
@@ -90,5 +90,6 @@
 
 ## 7. 变更记录
 
+- **2026-12-23（排版微调）**：将 `content/notes.md` 精简为扁平单列表（去除过细分组与冗余描述）；在 `assets/css/custom.css` 中覆写 `blox-tailwind` 默认偏大的 `lg:prose-xl` 单页字号体系，收紧 Research 与 Notes 的标题、正文与头部留白比例。
 - **2026-12-23（Wave 1 优化）**：修复 `params.yaml` 中 `math`/`privacy_pack` 拼写与 SEO 配置、修复 PolyU 重复协议链接与论文 DOI 重复前缀、补全 GitHub 链接与 PolyU PhD 教育条目、修正英文元数据笔误与 `Master_thesis` 站内断链；全面重构 `notes.md` 与 `research.md` 排版并启用 `{{< math >}}`；新增 `assets/css/custom.css` 自定义样式层；优化导航顺序（`Bio / Papers / Research / Experience / Notes`）；清理 Hugo Blox 模板示例目录并新增 `.gitignore`。
 - **2026-12-23**：初始化 `WEBSITE_CONTEXT.md`、`DESIGN_SYSTEM.md` 与工作区持久化规则 `GEMINI.md`，确认正式发布分支为 `New`、主部署平台为 Netlify。
