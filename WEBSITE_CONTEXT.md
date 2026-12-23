@@ -15,7 +15,7 @@
   - Fluid Mechanics
   - Acoustics（内流声学产生与传播）
   - 聚焦清洁燃烧与替代燃料（尤其是纯氢微混燃烧、非刚性燃料喷射、火焰传递函数 FTF、当量比脉动、光学诊断与 G-equation 理论/数值研究）
-- **公开学术主页**：Google Scholar、ResearchGate、ORCID（维护于 `content/authors/admin/_index.md`）。
+- **公开学术主页**：GitHub、Google Scholar、ResearchGate、ORCID（维护于 `content/authors/admin/_index.md`）。
 - **隐私边界**：本仓库为**公开 GitHub 仓库**。邮箱、微信等在 `content/authors/admin/_index.md` 中留空或已注释的私人联系方式不得擅自恢复公开；文档与配置中不得写入凭据、令牌或本机绝对路径。
 
 ## 2. 技术栈与核心依赖（严禁擅自更换）
@@ -51,9 +51,9 @@
 - `menus.yaml`：顶部主导航，当前启用 5 项：
   1. `Bio` (`/`)
   2. `Papers` (`/#papers`)
-  3. `Experience` (`experience/`)
-  4. `Notes` (`notes/`)
-  5. `Research` (`research/`)
+  3. `Research` (`research/`)
+  4. `Experience` (`experience/`)
+  5. `Notes` (`notes/`)
 - `module.yaml`：Hugo Modules 导入与自定义挂载点（`layouts/`、`assets/`、`hugo-blox/blox/`）。
 
 ### 内容层 (`content/`)
@@ -63,34 +63,32 @@
   3. `Talks and Conference Presentations`（`collection`，`view: citation`，来源 `content/presentations/`）
 - `authors/admin/_index.md`：个人简介、头衔、机构、社交链接、研究兴趣、教育经历、技能、爱好与 `avatar.jpg`。
 - `experience.md`：履历页（`resume-experience` 教育经历优先 + `resume-skills` 隐藏百分比）。
-- `notes.md`：学习与研究笔记列表（直链 `static/uploads/` 下 PDF 与外部 GitHub 仓库，开启评论）。
-- `research.md`：研究方向长文介绍，包含机制配图、LaTeX 公式与 `{{< video >}}` 实验视频（开启评论）。
-- `publication/`：期刊论文与工作论文（目前 3 篇：*Energy* 2026、*Proceedings of the Combustion Institute* 2026、Working Paper）。
+- `notes.md`：按主题分组的科研与课程笔记清单（Combustion & Flame Kinematics / Acoustics & Aeroacoustics / Numerical Methods & Applied Mathematics，采用语义化 `.note-list` 与胶囊标签直链 `static/uploads/` PDF 及代码仓库，开启评论）。
+- `research.md`：研究方向长文介绍，包含带浅色画布容器的学术机理图、KaTeX `{{< math >}}` 数学公式与响应式 `{{< video >}}` 实验视频（开启评论）。
+- `publication/`：期刊论文与工作论文（目前 3 篇：*Energy* 2026、*Proceedings of the Combustion Institute* 2026、Working Paper；已统一使用纯 DOI 编号）。
 - `presentations/`：会议报告与学术海报（目前 3 篇：ASPACC 2025、TP 2025 Summer School Poster、41st International Symposium on Combustion WIPP 2026）。
-- `project_EQR/`、`project_hydrogen/`、`myNotes/`：细分项目与笔记目录（部分内容为草稿或独立页，修改前需核对站内引用）。
-- `event/`、`post/`、`teaching/`：主题模板保留/备用目录，目前未在主导航展示。
+- `project_EQR/`、`project_hydrogen/`、`myNotes/BurgersEq/`：细分项目与笔记目录（修改前需核对站内引用）。
+- `event/`、`post/`：空占位目录（已配置 `build: { render: never, list: never }` 不输出页面；原主题示例 `event/example/`、`teaching/`、`myNotes/data-visualization/` 已清理）。
 
 ### 静态资源与自定义扩展
+- `assets/css/custom.css`：轻量自定义样式层（由 `blox-tailwind v0.3.1` 自动压缩并指纹化加载），负责导航细节、移动端 Brand 截断防挤压、Hero 渐变遮罩、论文引用分隔、Notes 列表与 Research 科研画布/视频容器。
 - `assets/media/`：Hero 背景图 `background.jpg`、研究演示视频（`.mp4`）、自定义图标（`icons/custom/`）。
 - `static/uploads/`：对外分发的论文 PDF、会议摘要、海报 PDF、课程/理论推导笔记 PDF 及研究插图（`Images/`）。
 - `layouts/partials/hooks/head-end/github-button.html`：自定义 `<head>` 尾部脚本钩子。
+- `.gitignore`：忽略 `public/`、`resources/_gen/`、`.hugo_build.lock`、`.vscode/` 等本地产物。
 
 ## 5. 本地构建与验收环境备忘
 
 - **本地构建前提**：需安装 **Hugo Extended `0.136.5`** 与 **Go**（解析 Hugo Modules），并具备 **Node.js / npx**（运行 Pagefind）。当前开发机已装 `node`、`npx`、`gh`，`hugo` 与 `go` 尚未配置到 `PATH`。
 - **浏览器实测前提**：使用浏览器自动化检查桌面端与移动端时，需确保本机 Chrome 已运行并开启远程调试（访问 `chrome://inspect/#remote-debugging` 启用）。
 
-## 6. 巡检发现的已知问题（待后续按需修复）
+## 6. 后续可迭代事项（Backlog）
 
-以下问题在初始化梳理时发现，暂未擅自改动，后续迭代可优先处理：
-
-1. **配置拼写错误**：`config/_default/params.yaml` 中 `features.math.enable` 与 `features.privacy_pack.enable` 均误写为 `ture`（应为 `true`），可能影响公式渲染与隐私配置生效。
-2. **个人机构链接错误**：`content/authors/admin/_index.md` 中 PolyU 的 URL 写为 `https://https://www.polyu.edu.hk/`（重复协议前缀）。
-3. **HTML 注释嵌套残留**：`content/research.md` 存在嵌套注释 `<!-- ... <!-- ... --> -->`，可能导致页面渲染出多余的 `-->` 字符；且流程图图片的 alt 文本误沿用了 `Quasi_Period_Oscillations`。
-4. **过时标签破坏深浅色适配**：`content/notes.md` 与 `content/research.md` 使用 `<font size=3>`、`<font color=blue>` 等旧式标签，建议后续替换为标准 Markdown 与语义化样式。
-5. **学术元数据小瑕疵**：`content/publication/Z_Zhao_CnF_WorkingPaper/index.md` 中 `publication` 误拼为 `"In preperation"`；`content/publication/Zhao_PCI2026/index.md` 中期刊名写为 `*Proceeding of Combustion Institute*`；`content/project_hydrogen/Master_thesis/index.md` 中部分站内链接仍指向旧目录名。
-6. **缺少 `.gitignore`**：仓库根目录尚无 `.gitignore`，需注意避免误提交 `.vscode/`、`public/`、`resources/_gen/` 等本地产物。
+1. **个人资料按需补充**：`content/authors/admin/_index.md` 中 PolyU PhD 教育经历已补充基础条目，后续可按需补全入学日期、导师/课题组与简介；准备好公开简历 PDF 后可在 `content/_index.md` 启用 `Download CV` 按钮。
+2. **Research 页面预留素材**：`content/research.md` 中注释保留的 200 Hz / 1.4 kHz 微混实验视频、`Mie_Scattering.mp4`、`Quasi_Period_Oscillations.png` 与当量比脉动专题待后续按需上线。
+3. **本地构建工具链**：如需本地即时预览，可安装 Hugo Extended `0.136.5` 与 Go；线上自动化构建由 Netlify 接管并可通过 Netlify 插件直接查询部署状态。
 
 ## 7. 变更记录
 
+- **2026-12-23（Wave 1 优化）**：修复 `params.yaml` 中 `math`/`privacy_pack` 拼写与 SEO 配置、修复 PolyU 重复协议链接与论文 DOI 重复前缀、补全 GitHub 链接与 PolyU PhD 教育条目、修正英文元数据笔误与 `Master_thesis` 站内断链；全面重构 `notes.md` 与 `research.md` 排版并启用 `{{< math >}}`；新增 `assets/css/custom.css` 自定义样式层；优化导航顺序（`Bio / Papers / Research / Experience / Notes`）；清理 Hugo Blox 模板示例目录并新增 `.gitignore`。
 - **2026-12-23**：初始化 `WEBSITE_CONTEXT.md`、`DESIGN_SYSTEM.md` 与工作区持久化规则 `GEMINI.md`，确认正式发布分支为 `New`、主部署平台为 Netlify。

@@ -36,11 +36,11 @@
 - **正文可读性**：
   - 英文长文段落行高保持 `1.65–1.75`，单栏最大阅读宽度控制在 `65–75ch`。
   - 论文列表（`citation` 视图）自动高亮作者本人（`highlight_name: true`），期刊名斜体，PDF / DOI / Poster 等附件按钮风格统一、可一键点击。
-  - Notes 页面资源链接（如 `CODE`、`PDF`、`NOTE`、`CP`）后续统一升级为简洁、双模式适配的微型标签/徽章或克制链接样式，摒弃刺眼纯蓝 `<font color=blue>`。
+  - Notes 页面资源链接统一使用语义化 `.note-list` / `.note-item` / `.note-pill` 胶囊标签（`PDF`、`Note`、`Code`、`CP`、`Analytical Solution`），支持深浅双模式与移动端自适应换行。
 
 ## 4. 布局、间距与页面节奏
 
-- **顶部导航栏**：固定顶部（`fixed_to_top: true`），保持 5 个以内一级核心入口（`Bio`、`Papers`、`Experience`、`Notes`、`Research`）+ 搜索 + 主题切换，留白充裕。
+- **顶部导航栏**：固定顶部（`fixed_to_top: true`），保持 5 个以内一级核心入口（`Bio`、`Papers`、`Research`、`Experience`、`Notes`）+ 搜索 + 主题切换，带半透明磨砂底边细线；移动端对长 Brand 文本启用安全截断避免挤压右侧图标。
 - **区块垂直间距**：
   - 首页（`content/_index.md`）：`6rem`，拉开 Hero、Publications 与 Talks 之间的呼吸感。
   - 履历页（`content/experience.md`）：`5rem`，教育经历置顶（`is_education_first: true`），技能与爱好简洁分栏。
@@ -62,7 +62,7 @@
 ## 6. 样式定制与代码维护原则
 
 - **优先配置驱动**：能通过 `config/_default/params.yaml` 与页面 frontmatter `design` 完成的调整，不引入额外 CSS。
-- **轻量增量覆写**：需要精细调整样式时，优先在 `assets/css/custom.css`（Hugo Blox Tailwind 原生扩展样式入口）编写清晰、带语义注释的 CSS 变量与少量规则，不随意魔改或整套复制上游主题模板。
+- **轻量增量覆写**：精细样式统一收敛在 `assets/css/custom.css`（Hugo Blox `blox-tailwind v0.3.1` 原生按需加载并自动压缩指纹化），采用明确语义类（如 `.note-list`、`.note-pill`、`.research-figure`、`.research-canvas`、`.research-media`、`.research-equation`），不整套复制上游主题模板。
 - **无多余依赖**：不引入沉重前端框架或冗余第三方脚本，保持静态页面轻快加载。
 
 ## 7. 桌面端与移动端浏览器验收清单
