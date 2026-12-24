@@ -1,0 +1,125 @@
+{{ $item := .item }}
+{{ $has_attachments := partial "functions/has_attachments" $item }}
+{{ $resource := partial "functions/get_featured_image.html" $item }}
+{{ $bib := $item.Resources.GetMatch "cite.bib" }}
+{{ $uid := md5 $item.RelPermalink }}
+{{ $year := "" }}
+{{ if not $item.Date.IsZero }}
+  {{ $year = $item.Date.Format "2006" }}
+{{ end }}
+
+<article class="pub-list-item view-citation jb-item">
+  <a
+    href="{{ $item.RelPermalink }}"
+    class="jb-thumb-link"
+    aria-label="{{ $item.Title | plainify }}"
+  >
+    {{ with $resource }}
+      {{ $thumb := . }}
+      {{ if ne .MediaType.SubType "svg" }}
+        {{ $thumb = .Fit "560x360 webp" }}
+      {{ end }}
+      <div class="jb-thumb jb-thumb-media{{ if $item.Params.teaser_cover }} jb-thumb-cover{{ end }}">
+        <img
+          src="{{ $thumb.RelPermalink }}"
+          width="{{ $thumb.Width }}"
+          height="{{ $thumb.Height }}"
+          alt="{{ $item.Title | plainify }}"
+          loading="lazy"
+        />
+      </div>
+    {{ else }}
+      <div class="jb-thumb jb-thumb-plate" aria-hidden="true">
+        <span class="jb-plate-kicker">{{ $item.Params.venue_badge | default ($year | default "Paper") }}</span>
+        {{ with $item.Params.teaser_label }}
+          <span class="jb-plate-label">{{ . }}</span>
+        {{ end }}
+      </div>
+    {{ end }}
+  </a>
+
+  <div class="jb-body">
+    <div class="jb-header">
+      <h3 class="jb-title">
+        <a href="{{ $item.RelPermalink }}">{{ $item.Title }}</a>
+      </h3>
+      {{ with $item.Params.venue_badge }}
+        <span class="jb-venue-badge">{{ . }}</span>
+      {{ end }}
+    </div>
+
+    <div class="jb-authors article-metadata li-cite-author">
+      {{- partial "page_metadata_authors" $item -}}
+    </div>
+
+    <div class="jb-venue">
+      {{ if $item.Params.publication_short }}
+        {{- $item.Params.publication_short | markdownify -}}
+      {{ else if $item.Params.publication }}
+        {{- $item.Params.publication | markdownify -}}
+      {{ else if $item.Params.event }}
+        {{- $item.Params.event | markdownify -}}
+      {{ end }}
+      {{ if and $year (not (in ($item.Params.publication | default "") $year)) }}
+        <span class="jb-year">· {{ $year }}</span>
+      {{ end }}
+    </div>
+
+    {{ with $item.Params.tldr }}
+      <p class="jb-tldr">{{ . }}</p>
+    {{ end }}
+
+    <div class="jb-actions">
+      {{ if $has_attachments }}
+        {{ partial "page_links" (dict "page" $item "is_list" 1) }}
+      {{ end }}
+
+      {{ with $item.Params.abstract }}
+        <button
+          type="button"
+          class="jb-toggle-btn"
+          data-jb-toggle="abs-{{ $uid }}"
+          aria-expanded="false"
+          aria-controls="abs-{{ $uid }}"
+        >
+          Abstract
+        </button>
+      {{ end }}
+
+      {{ with $bib }}
+        <button
+          type="button"
+          class="jb-toggle-btn"
+          data-jb-toggle="bib-{{ $uid }}"
+          aria-expanded="false"
+          aria-controls="bib-{{ $uid }}"
+        >
+          BibTeX
+        </button>
+      {{ end }}
+    </div>
+
+    {{ with $item.Params.abstract }}
+      <div class="jb-drawer" id="abs-{{ $uid }}" hidden>
+        <div class="jb-drawer-label">Abstract</div>
+        <p class="jb-abstract-text">{{ . }}</p>
+      </div>
+    {{ end }}
+
+    {{ with $bib }}
+      <div class="jb-drawer jb-bibtex-drawer" id="bib-{{ $uid }}" hidden>
+        <div class="jb-drawer-head">
+          <span class="jb-drawer-label">BibTeX</span>
+          <button
+            type="button"
+            class="jb-copy-btn"
+            data-jb-copy="bib-code-{{ $uid }}"
+          >
+            Copy
+          </button>
+        </div>
+        <pre class="jb-bibtex-pre"><code id="bib-code-{{ $uid }}">{{ trim .Content "\r\n" }}</code></pre>
+      </div>
+    {{ end }}
+  </div>
+</article>

@@ -1,0 +1,248 @@
+<script>
+(function () {
+  // 1. Jon Barron / Distill inline Abstract & BibTeX drawers
+  document.addEventListener('click', function (e) {
+    var toggleBtn = e.target.closest('[data-jb-toggle]');
+    if (toggleBtn) {
+      var targetId = toggleBtn.getAttribute('data-jb-toggle');
+      var panel = document.getElementById(targetId);
+      if (!panel) return;
+      var isOpening = panel.hasAttribute('hidden');
+      var card = toggleBtn.closest('.jb-item');
+      if (card) {
+        card.querySelectorAll('.jb-drawer').forEach(function (d) {
+          d.setAttribute('hidden', '');
+        });
+        card.querySelectorAll('[data-jb-toggle]').forEach(function (b) {
+          b.setAttribute('aria-expanded', 'false');
+          b.classList.remove('is-open');
+        });
+      }
+      if (isOpening) {
+        panel.removeAttribute('hidden');
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        toggleBtn.classList.add('is-open');
+      }
+      return;
+    }
+
+    var copyBtn = e.target.closest('[data-jb-copy]');
+    if (copyBtn) {
+      var codeId = copyBtn.getAttribute('data-jb-copy');
+      var codeEl = document.getElementById(codeId);
+      if (!codeEl) return;
+      var text = codeEl.textContent || '';
+      var finish = function () {
+        var orig = copyBtn.textContent;
+        copyBtn.textContent = 'Copied';
+        copyBtn.classList.add('is-copied');
+        setTimeout(function () {
+          copyBtn.textContent = orig;
+          copyBtn.classList.remove('is-copied');
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(finish).catch(function () {});
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); finish(); } catch (err) {}
+        document.body.removeChild(ta);
+      }
+    }
+  });
+
+  // 2. Distill-inspired Interactive Mode Conversion Explorer (/research/)
+  function initEqrExplorer() {
+    var root = document.getElementById('eqr-explorer');
+    if (!root) return;
+
+    var alphaInput = root.querySelector('[data-eqr="alpha"]');
+    var phaseInput = root.querySelector('[data-eqr="phase"]');
+    var alphaVal = root.querySelector('[data-eqr="alpha-val"]');
+    var phaseVal = root.querySelector('[data-eqr="phase-val"]');
+    var gainOut = root.querySelector('[data-eqr="gain-out"]');
+    var angleOut = root.querySelector('[data-eqr="angle-out"]');
+    var regimeOut = root.querySelector('[data-eqr="regime-out"]');
+    var playBtn = root.querySelector('[data-eqr="play"]');
+
+    var pathAir = root.querySelector('[data-eqr="path-air"]');
+    var pathFuel = root.querySelector('[data-eqr="path-fuel"]');
+    var pathPhi = root.querySelector('[data-eqr="path-phi"]');
+    var pathPhiFill = root.querySelector('[data-eqr="path-phi-fill"]');
+
+    var vecAir = root.querySelector('[data-eqr="vec-air"]');
+    var vecFuel = root.querySelector('[data-eqr="vec-fuel"]');
+    var vecPhi = root.querySelector('[data-eqr="vec-phi"]');
+    var vecGuide = root.querySelector('[data-eqr="vec-guide"]');
+    var dotAir = root.querySelector('[data-eqr="dot-air"]');
+    var dotFuel = root.querySelector('[data-eqr="dot-fuel"]');
+    var dotPhi = root.querySelector('[data-eqr="dot-phi"]');
+    var lblAir = root.querySelector('[data-eqr="lbl-air"]');
+    var lblFuel = root.querySelector('[data-eqr="lbl-fuel"]');
+    var lblPhi = root.querySelector('[data-eqr="lbl-phi"]');
+
+    var presets = root.querySelectorAll('[data-eqr-preset]');
+    var animPhase = 0;
+    var animId = null;
+    var lastTime = 0;
+
+    function degToRad(d) { return (d * Math.PI) / 180; }
+
+    function buildWave(fn) {
+      var x0 = 36, x1 = 446, yMid = 105, yAmp = 36, steps = 160;
+      var pts = [];
+      for (var i = 0; i <= steps; i++) {
+        var frac = i / steps;
+        var wt = frac * 4 * Math.PI + animPhase;
+        var x = x0 + frac * (x1 - x0);
+        var y = yMid - fn(wt) * yAmp;
+        pts.push((i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1));
+      }
+      return pts.join(' ');
+    }
+
+    function render() {
+      var alpha = parseFloat(alphaInput.value);
+      var phaseDeg = parseFloat(phaseInput.value);
+      var dTheta = degToRad(phaseDeg);
+
+      alphaVal.textContent = alpha.toFixed(2);
+      phaseVal.textContent = Math.round(phaseDeg) + '°';
+
+      // Waveforms: u_a' = sin(wt), u_f' = alpha * sin(wt + dTheta), phi' = u_f' - u_a'
+      var airD = buildWave(function (wt) { return Math.sin(wt); });
+      var fuelD = buildWave(function (wt) { return alpha * Math.sin(wt + dTheta); });
+      var phiD = buildWave(function (wt) { return alpha * Math.sin(wt + dTheta) - Math.sin(wt); });
+
+      pathAir.setAttribute('d', airD);
+      pathFuel.setAttribute('d', fuelD);
+      pathPhi.setAttribute('d', phiD);
+      pathPhiFill.setAttribute('d', phiD + ' L446,105 L36,105 Z');
+      pathFuel.style.opacity = alpha < 0.01 ? '0.18' : '0.92';
+
+      // Complex phasor calculation: U_a = (1, 0), U_f = (alpha*cos(dTheta), alpha*sin(dTheta))
+      // Phi = U_f - U_a
+      var phiRe = alpha * Math.cos(dTheta) - 1;
+      var phiIm = alpha * Math.sin(dTheta);
+      var gain = Math.sqrt(phiRe * phiRe + phiIm * phiIm);
+      var phiAngle = (Math.atan2(phiIm, phiRe) * 180) / Math.PI;
+
+      gainOut.textContent = gain.toFixed(2);
+      angleOut.textContent = (phiAngle >= 0 ? '+' : '') + Math.round(phiAngle) + '°';
+
+      var regime = 'Non-stiff coupled modulation';
+      if (alpha < 0.04) {
+        regime = 'Stiff (choked) limit: φ′/φ̄ = −u′ₐ/ūₐ';
+      } else if (gain < 0.35) {
+        regime = 'Strong destructive interference (attenuated φ′)';
+      } else if (gain < 0.92) {
+        regime = 'Partial cancellation between u′_f and u′ₐ';
+      } else if (gain > 1.35) {
+        regime = 'Constructive amplification (non-stiff boost)';
+      }
+      regimeOut.textContent = regime;
+
+      // Phasor SVG geometry (center 110,105; unit radius = 38px)
+      var cx = 110, cy = 105, r = 38;
+      var rot = animPhase;
+      var ax = cx + r * Math.cos(rot);
+      var ay = cy - r * Math.sin(rot);
+      var fx = cx + r * alpha * Math.cos(dTheta + rot);
+      var fy = cy - r * alpha * Math.sin(dTheta + rot);
+      var px = cx + r * (alpha * Math.cos(dTheta + rot) - Math.cos(rot));
+      var py = cy - r * (alpha * Math.sin(dTheta + rot) - Math.sin(rot));
+
+      vecAir.setAttribute('x2', ax.toFixed(1));
+      vecAir.setAttribute('y2', ay.toFixed(1));
+      dotAir.setAttribute('cx', ax.toFixed(1));
+      dotAir.setAttribute('cy', ay.toFixed(1));
+      lblAir.setAttribute('x', (ax + 6).toFixed(1));
+      lblAir.setAttribute('y', (ay + 4).toFixed(1));
+
+      vecFuel.setAttribute('x2', fx.toFixed(1));
+      vecFuel.setAttribute('y2', fy.toFixed(1));
+      dotFuel.setAttribute('cx', fx.toFixed(1));
+      dotFuel.setAttribute('cy', fy.toFixed(1));
+      vecFuel.style.opacity = alpha < 0.01 ? '0' : '1';
+      dotFuel.style.opacity = alpha < 0.01 ? '0' : '1';
+      lblFuel.style.opacity = alpha < 0.01 ? '0' : '1';
+      lblFuel.setAttribute('x', (fx + 6).toFixed(1));
+      lblFuel.setAttribute('y', (fy - 5).toFixed(1));
+
+      // Guide from u_a to u_f (illustrating vector difference u_f - u_a)
+      vecGuide.setAttribute('x1', ax.toFixed(1));
+      vecGuide.setAttribute('y1', ay.toFixed(1));
+      vecGuide.setAttribute('x2', fx.toFixed(1));
+      vecGuide.setAttribute('y2', fy.toFixed(1));
+      vecGuide.style.opacity = alpha < 0.01 ? '0' : '0.45';
+
+      vecPhi.setAttribute('x2', px.toFixed(1));
+      vecPhi.setAttribute('y2', py.toFixed(1));
+      dotPhi.setAttribute('cx', px.toFixed(1));
+      dotPhi.setAttribute('cy', py.toFixed(1));
+      lblPhi.setAttribute('x', (px + (px < cx ? -22 : 7)).toFixed(1));
+      lblPhi.setAttribute('y', (py + (py < cy ? -6 : 14)).toFixed(1));
+    }
+
+    function updatePresetHighlight() {
+      var a = parseFloat(alphaInput.value);
+      var p = parseFloat(phaseInput.value);
+      presets.forEach(function (btn) {
+        var pa = parseFloat(btn.getAttribute('data-alpha'));
+        var pp = parseFloat(btn.getAttribute('data-phase'));
+        var match = Math.abs(a - pa) < 0.02 && Math.abs(p - pp) < 2;
+        btn.classList.toggle('is-active', match);
+      });
+    }
+
+    alphaInput.addEventListener('input', function () { updatePresetHighlight(); render(); });
+    phaseInput.addEventListener('input', function () { updatePresetHighlight(); render(); });
+
+    presets.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        alphaInput.value = btn.getAttribute('data-alpha');
+        phaseInput.value = btn.getAttribute('data-phase');
+        updatePresetHighlight();
+        render();
+      });
+    });
+
+    if (playBtn) {
+      playBtn.addEventListener('click', function () {
+        if (animId) {
+          cancelAnimationFrame(animId);
+          animId = null;
+          playBtn.textContent = 'Animate cycle';
+          playBtn.classList.remove('is-active');
+        } else {
+          lastTime = performance.now();
+          playBtn.textContent = 'Pause';
+          playBtn.classList.add('is-active');
+          var tick = function (now) {
+            var dt = Math.min((now - lastTime) / 1000, 0.05);
+            lastTime = now;
+            animPhase = (animPhase + dt * 1.45) % (2 * Math.PI);
+            render();
+            animId = requestAnimationFrame(tick);
+          };
+          animId = requestAnimationFrame(tick);
+        }
+      });
+    }
+
+    updatePresetHighlight();
+    render();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initEqrExplorer);
+  } else {
+    initEqrExplorer();
+  }
+})();
+</script>

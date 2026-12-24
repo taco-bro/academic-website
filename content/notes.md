@@ -17,17 +17,17 @@ commentable: true
 <div class="note-list">
   <div class="note-item">
     <div class="note-body">
-      <div class="note-title">Forced Burgers equation</div>
+      <div class="note-title"><span class="note-topic">CFD</span>Forced Burgers equation</div>
     </div>
     <div class="note-actions">
-      <a class="note-pill" href="https://github.com/taco-bro/BurgersEq_FDM-FVM.git/" target="_blank" rel="noopener">Code</a>
+      <a class="note-pill" href="https://github.com/taco-bro/BurgersEq_FDM-FVM" target="_blank" rel="noopener">Code</a>
       <a class="note-pill" href="/uploads/BurgersEq_Report.pdf" target="_blank" rel="noopener">PDF</a>
       <a class="note-pill" href="/uploads/BurgersEq_SomeNote.pdf" target="_blank" rel="noopener">Note</a>
     </div>
   </div>
   <div class="note-item">
     <div class="note-body">
-      <div class="note-title">A derivation of the G-equation following Dowling (<a href="https://www.cambridge.org/core/product/identifier/S0022112099005686/type/journal_article/" target="_blank" rel="noopener">Dowling 1999</a>)</div>
+      <div class="note-title"><span class="note-topic">Kinematics</span>A derivation of the G-equation following Dowling (<a href="https://www.cambridge.org/core/product/identifier/S0022112099005686/type/journal_article/" target="_blank" rel="noopener">Dowling 1999</a>)</div>
     </div>
     <div class="note-actions">
       <a class="note-pill" href="/uploads/GEq_Derivation_followingDowling'sJFM.pdf" target="_blank" rel="noopener">Note</a>
@@ -35,7 +35,7 @@ commentable: true
   </div>
   <div class="note-item">
     <div class="note-body">
-      <div class="note-title">Flame-front kinematics of a V-flame under the modulation of both velocity and equivalence ratio</div>
+      <div class="note-title"><span class="note-topic">Kinematics</span>Flame-front kinematics of a V-flame under the modulation of both velocity and equivalence ratio</div>
     </div>
     <div class="note-actions">
       <a class="note-pill" href="/uploads/GEq_Analytical_Solution.pdf" target="_blank" rel="noopener">Analytical Solution</a>
@@ -43,24 +43,24 @@ commentable: true
   </div>
   <div class="note-item">
     <div class="note-body">
-      <div class="note-title">Lecture notes for the Acoustics course</div>
+      <div class="note-title"><span class="note-topic">Acoustics</span>Lecture notes for the Acoustics course</div>
     </div>
     <div class="note-actions">
       <a class="note-pill" href="/uploads/Acoustic_Course_SUSTech.pdf" target="_blank" rel="noopener">Note</a>
-      <a class="note-pill" href="/uploads/Acoustic_Course_CP_SUSTech.pdf" target="_blank" rel="noopener">CP</a>
+      <a class="note-pill" href="/uploads/Acoustic_Course_CP_SUSTech.pdf" target="_blank" rel="noopener" title="Course practice and problem set">CP</a>
     </div>
   </div>
   <div class="note-item">
     <div class="note-body">
-      <div class="note-title">Lecture notes for the Advanced Engineering Mathematics course</div>
+      <div class="note-title"><span class="note-topic">Math</span>Lecture notes for the Advanced Engineering Mathematics course</div>
     </div>
     <div class="note-actions">
-      <a class="note-pill" href="/uploads/AdvancedEngineeringMath_Course_CP_SUSTech.pdf" target="_blank" rel="noopener">CP</a>
+      <a class="note-pill" href="/uploads/AdvancedEngineeringMath_Course_CP_SUSTech.pdf" target="_blank" rel="noopener" title="Course practice and problem set">CP</a>
     </div>
   </div>
   <div class="note-item">
     <div class="note-body">
-      <div class="note-title">Notes for acoustic impedance of Helmholtz resonator</div>
+      <div class="note-title"><span class="note-topic">Acoustics</span>Notes for acoustic impedance of Helmholtz resonator</div>
     </div>
     <div class="note-actions">
       <a class="note-pill" href="/uploads/Note_Rayleigh_Conductivity.pdf" target="_blank" rel="noopener">Note</a>
@@ -68,7 +68,7 @@ commentable: true
   </div>
   <div class="note-item">
     <div class="note-body">
-      <div class="note-title">Notes for flame propagation</div>
+      <div class="note-title"><span class="note-topic">Combustion</span>Notes for flame propagation</div>
     </div>
     <div class="note-actions">
       <a class="note-pill" href="/uploads/Note_Flame_propagation.pdf" target="_blank" rel="noopener">Note</a>

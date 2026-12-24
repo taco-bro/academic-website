@@ -165,16 +165,16 @@ education:
 skills:
   - name: Technical Skills
     items:
-      - name: MATLAB
-        description: ''
-        percent: 80
-        icon: code-bracket
-      - name: PYTHON
-        description: ''
+      - name: Python
+        description: 'Scientific computing, signal processing & high-speed image analysis'
         percent: 100
         icon: chart-bar
+      - name: MATLAB
+        description: 'Acoustic network modeling, FTF/FDF analysis & G-equation kinematics'
+        percent: 80
+        icon: code-bracket
       - name: Optical Diagnostics
-        description: ''
+        description: 'OH*/CH* chemiluminescence, 10 kHz Mie scattering & UV absorption'
         percent: 60
         icon: hero/star
   - name: Hobbies
@@ -240,6 +240,6 @@ Weiyuan is currently a PhD student at PolyU. His research interests include comb
 
 <!-- Weiyuan received his Bachelor’s degree from Huazhong University of Science and Technology (HUST), China, in 2022. In September 2023, he joined the research group of Prof. Dong Yang at Southern University of Science and Technology (SUSTech), where he began his research on flame transfer functions in pure hydrogen combustion. After completing his Master's degree at SUSTech, he joined the Prof. Yu Guan's group at The Hong Kong Polytechnic University (PolyU).  -->
 
-Weiyuan has hands-on experience in optical diagnostics and flow velocimetry methods. He has also conducted theoretical and numerical research on flame-front kinematics based on the G-equation. He is also interested in unsteady flow physics, especially the role of thermal-diffusive instabilities in shaping the thermoacoustic response and burning velocity of lean hydrogen flames.
+Weiyuan has hands-on experience in optical diagnostics and flow velocimetry methods. He has also conducted theoretical and numerical research on flame-front kinematics based on the G-equation, and is interested in unsteady flow physics—especially the role of thermal-diffusive instabilities in shaping the thermoacoustic response and burning velocity of lean hydrogen flames. Explore selected mechanisms and interactive diagrams on [Research](/research/), or browse derivation and course materials under [Notes](/notes/).
 
 Appreciate the beauty of fluids, acoustics, and combustion!

@@ -26,7 +26,10 @@ doi: ''
 
 publication_types: ['paper-conference']
 
-publication: "WIPP"
+publication: "Work-in-Progress Poster (WIPP), *41st International Symposium on Combustion* (Kyoto, Japan)"
+venue_badge: "41st ISC · WIPP 2026"
+teaser_cover: true
+tldr: "Evaluates an optical FTF correction strategy combining chemiluminescence intensity and instantaneous flame surface area under equivalence-ratio-modulated hydrogen forcing."
 
 abstract: Thermoacoustic instabilities arise when fluctuations in heat release couple with acoustic waves in the combustor, forming a feedback loop that can amplify pressure oscillations and lead to severe damage or even catastrophic failure. The response of the flame’s overall unsteady heat release rate (HRR) to acoustic or equivalence ratio perturbations can be characterized by flame transfer function (FTF). Accurate experimental characterization of HRR is essential, yet direct measurements remain impractical because they require simultaneous determination of multiple species and temperatures.
 

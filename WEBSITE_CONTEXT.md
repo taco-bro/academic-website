@@ -57,23 +57,27 @@
 - `module.yaml`：Hugo Modules 导入与自定义挂载点（`layouts/`、`assets/`、`hugo-blox/blox/`）。
 
 ### 内容层 (`content/`)
-- `_index.md`：首页（`type: landing`），由 3 个区块组成：
-  1. `resume-biography-3`（暗色背景图 `assets/media/background.jpg` + `admin` 个人资料）
-  2. `Publications`（`collection`，`view: citation`，来源 `content/publication/`）
-  3. `Talks and Conference Presentations`（`collection`，`view: citation`，来源 `content/presentations/`）
+- `_index.md`：首页（`type: landing`），由 4 个区块组成：
+  1. `resume-biography-3`（暗色背景图 `assets/media/background.jpg` + `admin` 个人资料，内链至 Research 与 Notes）
+  2. `News`（`markdown` 区块，紧凑的等宽日期 `.news-list` 里程碑时间线）
+  3. `Publications`（`collection`，`view: citation`，覆写为 Jon Barron 风格左侧缩略图/编辑部铭牌 + 右侧标题/徽章/TL;DR/内联 Abstract & BibTeX 抽屉，来源 `content/publication/`）
+  4. `Talks & Presentations`（`collection`，`view: citation`，同上视觉缩略图与内联交互样式，来源 `content/presentations/`）
 - `authors/admin/_index.md`：个人简介、头衔、机构、社交链接、研究兴趣、教育经历、技能、爱好与 `avatar.jpg`。
 - `experience.md`：履历页（`resume-experience` 教育经历优先 + `resume-skills` 隐藏百分比）。
-- `notes.md`：单列精简版科研与课程笔记清单（不细分多层分类，保持单屏高扫读效率，采用 `.note-list` 与胶囊标签直链 `static/uploads/` PDF 及代码仓库，开启评论）。
-- `research.md`：研究方向长文介绍，包含带浅色画布容器的学术机理图、KaTeX `{{< math >}}` 数学公式与响应式 `{{< video >}}` 实验视频（开启评论）。
-- `publication/`：期刊论文与工作论文（目前 3 篇：*Energy* 2026、*Proceedings of the Combustion Institute* 2026、Working Paper；已统一使用纯 DOI 编号）。
-- `presentations/`：会议报告与学术海报（目前 3 篇：ASPACC 2025、TP 2025 Summer School Poster、41st International Symposium on Combustion WIPP 2026）。
+- `notes.md`：单列精简版科研与课程笔记清单（不细分多层分类，保持单屏高扫读效率，采用 `.note-list`、轻量化等宽主题标签 `.note-topic` 与胶囊标签直链 `static/uploads/` PDF 及代码仓库，开启评论）。
+- `research.md`：Distill 风格研究方向专题长文，包含元数据头栏与小节跳转目录（`.distill-header` / `.distill-toc`）、浅色画布学术机理图、KaTeX `{{< math >}}` 公式、纯原生 SVG/JS 交互式声学-当量比模态转换图解（`#eqr-explorer`）、工况参数条、关联论文胶囊与响应式 `{{< video >}}` 实验视频（开启评论）。
+- `publication/`：期刊论文与工作论文（目前 3 篇：*Energy* 2026、*Proceedings of the Combustion Institute* 2026、Working Paper；已统一纯 DOI、补充 `venue_badge`/`tldr` 与 `cite.bib`）。
+- `presentations/`：会议报告与学术海报（目前 3 篇：ASPACC 2025、TP 2025 Summer School Poster、41st International Symposium on Combustion WIPP 2026；均配有视觉缩略图、`venue_badge`/`tldr` 及 `cite.bib`）。
 - `project_EQR/`、`project_hydrogen/`、`myNotes/BurgersEq/`：细分项目与笔记目录（修改前需核对站内引用）。
 - `event/`、`post/`：空占位目录（已配置 `build: { render: never, list: never }` 不输出页面；原主题示例 `event/example/`、`teaching/`、`myNotes/data-visualization/` 已清理）。
 
 ### 静态资源与自定义扩展
-- `assets/css/custom.css`：轻量自定义样式层（由 `blox-tailwind v0.3.1` 自动压缩并指纹化加载），负责导航细节、移动端 Brand 截断防挤压、Hero 渐变遮罩、论文引用分隔、Notes 列表与 Research 科研画布/视频容器。
+- `assets/css/custom.css`：轻量自定义样式层（由 `blox-tailwind v0.3.1` 自动压缩并指纹化加载），负责编辑部字体栈、导航细节、Hero 渐变遮罩、News 时间线、Jon Barron 风格论文缩略图/内联抽屉、Notes 列表、Distill 风格 Research 元数据/交互式物理图解与科研画布/视频容器。
 - `assets/media/`：Hero 背景图 `background.jpg`、研究演示视频（`.mp4`）、自定义图标（`icons/custom/`）。
 - `static/uploads/`：对外分发的论文 PDF、会议摘要、海报 PDF、课程/理论推导笔记 PDF 及研究插图（`Images/`）。
+- `layouts/partials/views/citation.html`：覆写 `blox-tailwind` 默认 `citation` 视图，实现 Jon Barron 风格左侧视觉缩略图/编辑部铭牌 + 右侧高信息密度文献块 + 内联 `Abstract` / `BibTeX` 折叠抽屉。
+- `layouts/partials/hooks/head-end/typography.html`：按需加载 `Newsreader` 衬线标题字体与 `JetBrains Mono` 等宽字体。
+- `layouts/partials/hooks/body-end/interactive.html`：纯原生轻量脚本，驱动内联 Abstract/BibTeX 展开复制与 Research 页交互式声学-当量比模态转换图解（零重型依赖）。
 - `layouts/partials/hooks/head-end/github-button.html`：自定义 `<head>` 尾部脚本钩子。
 - `.gitignore`：忽略 `public/`、`resources/_gen/`、`.hugo_build.lock`、`.vscode/` 等本地产物。
 
@@ -90,6 +94,7 @@
 
 ## 7. 变更记录
 
+- **2026-12-24（Jon Barron × Distill 风格全面升级）**：引入 `Newsreader` + `Inter var` + `JetBrains Mono` 编辑部字体体系；覆写 `layouts/partials/views/citation.html` 实现 Jon Barron 风格视觉缩略图/编辑部铭牌、1 句话 TL;DR、期刊徽章与内联可折叠 `Abstract` / 一键复制 `BibTeX` 抽屉；首页新增紧凑 `News` 动态时间线；将 `content/research.md` 升级为 Distill 风格技术专文（含元数据头栏、小节跳转目录、工况参数条、关联论文胶囊与纯原生 SVG/JS 交互式声学-当量比模态转换图解 `#eqr-explorer`）；补全 `cite.bib`、Summer School 海报日期、Experience 技能细节与 Notes 轻量主题标签。
 - **2026-12-23（排版微调）**：将 `content/notes.md` 精简为扁平单列表（去除过细分组与冗余描述）；在 `assets/css/custom.css` 中覆写 `blox-tailwind` 默认偏大的 `lg:prose-xl` 单页字号体系，收紧 Research 与 Notes 的标题、正文与头部留白比例。
 - **2026-12-23（Wave 1 优化）**：修复 `params.yaml` 中 `math`/`privacy_pack` 拼写与 SEO 配置、修复 PolyU 重复协议链接与论文 DOI 重复前缀、补全 GitHub 链接与 PolyU PhD 教育条目、修正英文元数据笔误与 `Master_thesis` 站内断链；全面重构 `notes.md` 与 `research.md` 排版并启用 `{{< math >}}`；新增 `assets/css/custom.css` 自定义样式层；优化导航顺序（`Bio / Papers / Research / Experience / Notes`）；清理 Hugo Blox 模板示例目录并新增 `.gitignore`。
 - **2026-12-23**：初始化 `WEBSITE_CONTEXT.md`、`DESIGN_SYSTEM.md` 与工作区持久化规则 `GEMINI.md`，确认正式发布分支为 `New`、主部署平台为 Netlify。

@@ -4,7 +4,7 @@
 
 ## 1. 设计定位与审美原则
 
-- **核心气质**：简洁、克制、现代、专业且有个人辨识度的科研个人主页（Quiet Academic Editorial + Fluid & Combustion Physics Precision）。
+- **核心气质**：简洁、克制、现代、专业且有个人辨识度的科研个人主页（Quiet Academic Editorial + Fluid & Combustion Physics Precision），深度融合 **Jon Barron** 的高信息密度视觉缩略图论文排版与 **Distill.pub** 的出版物级排版及可探索物理图解（Explorable Explanations）。
 - **第一原则——内容优先**：论文成果、物理机理图、数学公式、实验视频与课程笔记是绝对核心，视觉设计只负责提升阅读清晰度与可信度，绝不喧宾夺主。
 - **保留真实温度**：保留站长真实的人文质感（如首页实拍双鸽与北欧街景背景图 `assets/media/background.jpg`、自然侧颜肖像 `avatar.jpg`、徒步/摄影/猫等真实兴趣），在严谨学术感与自然亲和力之间保持平衡。
 - **反 AI 模板化红线（严禁出现）**：
@@ -29,14 +29,15 @@
 ## 3. 排版规范（Typography）
 
 - **主站语言**：英文学术写作（`en-us`），搭配物理/流体力学符号与 LaTeX 数学公式。
-- **字体栈**：沿用 `blox-tailwind` 默认现代无衬线字体作为正文与界面字体；代码、路径、数值参数使用等宽字体；数学公式由 KaTeX/MathJax 渲染。
+- **字体栈**：采用三层编辑部字体体系——大标题、区块标题与期刊斜体使用光学衬线体 `Newsreader`（降级 Georgia/serif）；正文与界面保持 `blox-tailwind` 本地内置的 `Inter var` 无衬线体；年份、日期、参数铭牌、BibTeX 与交互式数值读数使用 `JetBrains Mono` 搭配 `font-variant-numeric: tabular-nums`；数学公式由 KaTeX 渲染。
 - **标题与语义层级**：
   - 导航栏 Brand：`Weiyuan Liang | Thermoacoustic and flow physics`（保持精炼，避免在窄屏折行成多行拥挤块）。
   - 页面内容严格使用标准 Markdown `##` / `###` 层级，保持清晰字重与上下留白比例。
 - **正文可读性与单页字号比例**：
   - 覆写 `blox-tailwind` 在单页模板中默认偏大的 `lg:prose-xl`（`20px` 正文 / `36px` 二级标题），统一收紧为克制的学术阅读尺度：页面主标题 `1.55–1.9rem`、正文 `0.96rem`（行高 `1.72`，单栏宽度 `74ch`）、`H2` `1.28rem`、`H3` `1.06rem`，兼顾科研长文、公式与笔记扫读效率。
-  - 论文列表（`citation` 视图）自动高亮作者本人（`highlight_name: true`），期刊名斜体，PDF / DOI / Poster 等附件按钮风格统一、可一键点击。
-  - Notes 页面保持**扁平单列表、不过度细分分类**，使用语义化 `.note-list` / `.note-item` / `.note-pill` 胶囊标签（`PDF`、`Note`、`Code`、`CP`、`Analytical Solution`），字号紧凑（标题 `0.94rem`、胶囊 `0.75rem`），支持深浅双模式与移动端自适应换行。
+  - 论文与报告列表（`layouts/partials/views/citation.html`）采用 Jon Barron 风格双栏网格（桌面端左侧 `196px` `16:10` 视觉缩略图或编辑部铭牌 + 右侧标题、期刊徽章、自动高亮本人姓名的作者列表、1 句话 TL;DR 与统一操作栏），支持页面内直接展开 `Abstract` 与一键复制 `BibTeX`。
+  - 首页 `News` 时间线采用紧凑双列布局（左侧等宽 `tabular-nums` 日期，右侧精炼单行里程碑与站内直链）。
+  - Notes 页面保持**扁平单列表、不过度细分分类**，使用语义化 `.note-list` / `.note-item`、极淡等宽主题标签 `.note-topic` 与 `.note-pill` 胶囊标签，字号紧凑（标题 `0.94rem`、胶囊 `0.75rem`），支持深浅双模式与移动端自适应换行。
 
 ## 4. 布局、间距与页面节奏
 
@@ -56,7 +57,10 @@
 3. **实验视频（OH*、Mie scattering 等）**：
    - 燃烧高速成像视频多为竖屏/窄画幅（如 `256×458`、`256×364`、`960×1280`），容器必须采用 `width: fit-content` + `max-height: 440px`（`width: auto; max-width: 100%`），避免竖屏视频被拉宽至整栏宽度导致严重纵向占屏或拉伸模糊；
    - 默认不自动播放带声内容，提供清晰控制条（`controls="yes"`）与简洁物理工况说明文字。
-4. **PDF 与外部学术链接**：
+4. **交互式物理图解（Distill Explorable Explanations）**：
+   - 保持零重型前端框架依赖（纯原生 SVG/Canvas + 轻量脚本 `layouts/partials/hooks/body-end/interactive.html`），完整适配 Light/Dark CSS 变量与移动端堆叠布局；
+   - 默认处于静谧可读的静态物理态，通过参数滑块、典型物理工况预设与可选 `Animate cycle` 按钮让读者主动探索，严禁默认高频炫技动画干扰阅读。
+5. **PDF 与外部学术链接**：
    - 论文、海报、笔记 PDF 统一存放在 `static/uploads/`，使用规范命名与清晰按钮标签，确保无死链。
 
 ## 6. 样式定制与代码维护原则
