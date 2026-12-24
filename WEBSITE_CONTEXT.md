@@ -57,15 +57,14 @@
 - `module.yaml`：Hugo Modules 导入与自定义挂载点（`layouts/`、`assets/`、`hugo-blox/blox/`）。
 
 ### 内容层 (`content/`)
-- `_index.md`：首页（`type: landing`），由 4 个区块组成：
-  1. `resume-biography-3`（暗色背景图 `assets/media/background.jpg` + `admin` 个人资料，内链至 Research 与 Notes）
-  2. `News`（`markdown` 区块，紧凑的等宽日期 `.news-list` 里程碑时间线）
-  3. `Publications`（`collection`，`view: citation`，覆写为 Jon Barron 风格左侧缩略图/编辑部铭牌 + 右侧标题/徽章/TL;DR/内联 Abstract & BibTeX 抽屉，来源 `content/publication/`）
-  4. `Talks & Presentations`（`collection`，`view: citation`，同上视觉缩略图与内联交互样式，来源 `content/presentations/`）
+- `_index.md`：首页（`type: landing`），保持精简个人主页结构（不设课题组式 News 栏目），由 3 个区块组成：
+  1. `resume-biography-3`（暗色背景图 `assets/media/background.jpg` + 第一人称 `admin` 个人简介，内链至 Research 与 Notes）
+  2. `Publications`（`collection`，`view: citation`，Jon Barron 风格左侧缩略图/编辑部铭牌 + 右侧标题/作者/期刊/1 句话 TL;DR + 内联 Abstract & BibTeX 抽屉，来源 `content/publication/`）
+  3. `Talks & Presentations`（`collection`，`view: citation`，同上视觉缩略图与内联交互样式，来源 `content/presentations/`）
 - `authors/admin/_index.md`：个人简介、头衔、机构、社交链接、研究兴趣、教育经历、技能、爱好与 `avatar.jpg`。
 - `experience.md`：履历页（`resume-experience` 教育经历优先 + `resume-skills` 隐藏百分比）。
 - `notes.md`：单列精简版科研与课程笔记清单（不细分多层分类，保持单屏高扫读效率，采用 `.note-list`、轻量化等宽主题标签 `.note-topic` 与胶囊标签直链 `static/uploads/` PDF 及代码仓库，开启评论）。
-- `research.md`：Distill 风格研究方向专题长文，包含元数据头栏与小节跳转目录（`.distill-header` / `.distill-toc`）、浅色画布学术机理图、KaTeX `{{< math >}}` 公式、纯原生 SVG/JS 交互式声学-当量比模态转换图解（`#eqr-explorer`）、工况参数条、关联论文胶囊与响应式 `{{< video >}}` 实验视频（开启评论）。
+- `research.md`：精简个人风格研究笔记与可视化导览，去除课题组式元数据表格与标签堆砌，包含线性化公式、两枚轻量可爱的原生 SVG 物理微动画（`#flame-toy` 微混喷嘴与会眨眼跳动的氢火焰、`#vflame-toy` 点击可发射声波涟漪的 V 型火焰面）、浅色画布学术机理图与响应式 `{{< video >}}` 实验视频（开启评论）。
 - `publication/`：期刊论文与工作论文（目前 3 篇：*Energy* 2026、*Proceedings of the Combustion Institute* 2026、Working Paper；已统一纯 DOI、补充 `venue_badge`/`tldr` 与 `cite.bib`）。
 - `presentations/`：会议报告与学术海报（目前 3 篇：ASPACC 2025、TP 2025 Summer School Poster、41st International Symposium on Combustion WIPP 2026；均配有视觉缩略图、`venue_badge`/`tldr` 及 `cite.bib`）。
 - `project_EQR/`、`project_hydrogen/`、`myNotes/BurgersEq/`：细分项目与笔记目录（修改前需核对站内引用）。
@@ -94,6 +93,7 @@
 
 ## 7. 变更记录
 
+- **2026-12-24（去课题组化 + 可爱物理微动画）**：移除首页 `News` 区块与论文标题旁机构风徽章，将自我介绍切换为自然第一人称口吻，强化个人主页辨识度；大幅精简 `content/research.md`（去除三栏元数据表、小节目录条与多余参数徽章），新增两枚轻量可爱的原生 SVG 物理微动画——会呼吸眨眼的微混氢火焰喷嘴动画（`#flame-toy`，联动空气/燃料气泡与当量比波形）和可点击发射声波涟漪的 V 型火焰面动画（`#vflame-toy`）。
 - **2026-12-24（Jon Barron × Distill 风格全面升级）**：引入 `Newsreader` + `Inter var` + `JetBrains Mono` 编辑部字体体系；覆写 `layouts/partials/views/citation.html` 实现 Jon Barron 风格视觉缩略图/编辑部铭牌、1 句话 TL;DR、期刊徽章与内联可折叠 `Abstract` / 一键复制 `BibTeX` 抽屉；首页新增紧凑 `News` 动态时间线；将 `content/research.md` 升级为 Distill 风格技术专文（含元数据头栏、小节跳转目录、工况参数条、关联论文胶囊与纯原生 SVG/JS 交互式声学-当量比模态转换图解 `#eqr-explorer`）；补全 `cite.bib`、Summer School 海报日期、Experience 技能细节与 Notes 轻量主题标签。
 - **2026-12-23（排版微调）**：将 `content/notes.md` 精简为扁平单列表（去除过细分组与冗余描述）；在 `assets/css/custom.css` 中覆写 `blox-tailwind` 默认偏大的 `lg:prose-xl` 单页字号体系，收紧 Research 与 Notes 的标题、正文与头部留白比例。
 - **2026-12-23（Wave 1 优化）**：修复 `params.yaml` 中 `math`/`privacy_pack` 拼写与 SEO 配置、修复 PolyU 重复协议链接与论文 DOI 重复前缀、补全 GitHub 链接与 PolyU PhD 教育条目、修正英文元数据笔误与 `Master_thesis` 站内断链；全面重构 `notes.md` 与 `research.md` 排版并启用 `{{< math >}}`；新增 `assets/css/custom.css` 自定义样式层；优化导航顺序（`Bio / Papers / Research / Experience / Notes`）；清理 Hugo Blox 模板示例目录并新增 `.gitignore`。

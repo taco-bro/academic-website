@@ -236,10 +236,10 @@ skills:
 
 ## About Me
 
-Weiyuan is currently a PhD student at PolyU. His research interests include combustion instability (thermoacoustic instability), fluid mechanics, and acoustics (e.g., generation and propagation of acoustics in internal flows). His current research focuses on thermoacoustic instabilities, particularly fundamental problems arising from the development of clean combustion systems and the utilization of alternative fuels such as hydrogen.
+Hi, I'm Weiyuan—a PhD student at PolyU. I study combustion instability (thermoacoustic instability), fluid mechanics, and acoustics (such as the generation and propagation of sound in internal flows). My current work focuses on thermoacoustic instabilities in clean combustion systems, especially pure-hydrogen flames.
 
 <!-- Weiyuan received his Bachelor’s degree from Huazhong University of Science and Technology (HUST), China, in 2022. In September 2023, he joined the research group of Prof. Dong Yang at Southern University of Science and Technology (SUSTech), where he began his research on flame transfer functions in pure hydrogen combustion. After completing his Master's degree at SUSTech, he joined the Prof. Yu Guan's group at The Hong Kong Polytechnic University (PolyU).  -->
 
-Weiyuan has hands-on experience in optical diagnostics and flow velocimetry methods. He has also conducted theoretical and numerical research on flame-front kinematics based on the G-equation, and is interested in unsteady flow physics—especially the role of thermal-diffusive instabilities in shaping the thermoacoustic response and burning velocity of lean hydrogen flames. Explore selected mechanisms and interactive diagrams on [Research](/research/), or browse derivation and course materials under [Notes](/notes/).
+In the lab, I work with optical diagnostics and flow velocimetry; on paper and in code, I explore flame-front kinematics via the G-equation and unsteady flow physics—especially how thermal-diffusive instabilities shape the thermoacoustic response and burning velocity of lean hydrogen flames. You can see some visual sketches and animations on [Research](/research/), or browse my study sheets in [Notes](/notes/).
 
 Appreciate the beauty of fluids, acoustics, and combustion!

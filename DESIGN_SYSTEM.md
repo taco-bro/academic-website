@@ -4,7 +4,7 @@
 
 ## 1. 设计定位与审美原则
 
-- **核心气质**：简洁、克制、现代、专业且有个人辨识度的科研个人主页（Quiet Academic Editorial + Fluid & Combustion Physics Precision），深度融合 **Jon Barron** 的高信息密度视觉缩略图论文排版与 **Distill.pub** 的出版物级排版及可探索物理图解（Explorable Explanations）。
+- **核心气质**：简洁、真诚、有个人辨识度的科研个人主页（Personal Academic Editorial，绝不做成正式课题组/机构官网），融合 **Jon Barron** 极简高密度的论文缩略图排版与 **Distill** 式的轻量可爱物理微动画。
 - **第一原则——内容优先**：论文成果、物理机理图、数学公式、实验视频与课程笔记是绝对核心，视觉设计只负责提升阅读清晰度与可信度，绝不喧宾夺主。
 - **保留真实温度**：保留站长真实的人文质感（如首页实拍双鸽与北欧街景背景图 `assets/media/background.jpg`、自然侧颜肖像 `avatar.jpg`、徒步/摄影/猫等真实兴趣），在严谨学术感与自然亲和力之间保持平衡。
 - **反 AI 模板化红线（严禁出现）**：
@@ -35,8 +35,8 @@
   - 页面内容严格使用标准 Markdown `##` / `###` 层级，保持清晰字重与上下留白比例。
 - **正文可读性与单页字号比例**：
   - 覆写 `blox-tailwind` 在单页模板中默认偏大的 `lg:prose-xl`（`20px` 正文 / `36px` 二级标题），统一收紧为克制的学术阅读尺度：页面主标题 `1.55–1.9rem`、正文 `0.96rem`（行高 `1.72`，单栏宽度 `74ch`）、`H2` `1.28rem`、`H3` `1.06rem`，兼顾科研长文、公式与笔记扫读效率。
-  - 论文与报告列表（`layouts/partials/views/citation.html`）采用 Jon Barron 风格双栏网格（桌面端左侧 `196px` `16:10` 视觉缩略图或编辑部铭牌 + 右侧标题、期刊徽章、自动高亮本人姓名的作者列表、1 句话 TL;DR 与统一操作栏），支持页面内直接展开 `Abstract` 与一键复制 `BibTeX`。
-  - 首页 `News` 时间线采用紧凑双列布局（左侧等宽 `tabular-nums` 日期，右侧精炼单行里程碑与站内直链）。
+  - 论文与报告列表（`layouts/partials/views/citation.html`）采用 Jon Barron 风格双栏网格（桌面端左侧 `192px` `16:10` 视觉缩略图或编辑部铭牌 + 右侧标题、自动高亮本人姓名的作者列表、斜体期刊名、1 句话 TL;DR 与紧凑操作栏），去除多余机构风徽章，支持页面内直接展开 `Abstract` 与一键复制 `BibTeX`。
+  - 首页保持个人主页的直接与轻盈（不堆砌 `News` 公告栏），使用自然第一人称个人简介。
   - Notes 页面保持**扁平单列表、不过度细分分类**，使用语义化 `.note-list` / `.note-item`、极淡等宽主题标签 `.note-topic` 与 `.note-pill` 胶囊标签，字号紧凑（标题 `0.94rem`、胶囊 `0.75rem`），支持深浅双模式与移动端自适应换行。
 
 ## 4. 布局、间距与页面节奏
@@ -57,9 +57,9 @@
 3. **实验视频（OH*、Mie scattering 等）**：
    - 燃烧高速成像视频多为竖屏/窄画幅（如 `256×458`、`256×364`、`960×1280`），容器必须采用 `width: fit-content` + `max-height: 440px`（`width: auto; max-width: 100%`），避免竖屏视频被拉宽至整栏宽度导致严重纵向占屏或拉伸模糊；
    - 默认不自动播放带声内容，提供清晰控制条（`controls="yes"`）与简洁物理工况说明文字。
-4. **交互式物理图解（Distill Explorable Explanations）**：
-   - 保持零重型前端框架依赖（纯原生 SVG/Canvas + 轻量脚本 `layouts/partials/hooks/body-end/interactive.html`），完整适配 Light/Dark CSS 变量与移动端堆叠布局；
-   - 默认处于静谧可读的静态物理态，通过参数滑块、典型物理工况预设与可选 `Animate cycle` 按钮让读者主动探索，严禁默认高频炫技动画干扰阅读。
+4. **可爱且有物理内涵的轻量微动画（Research Page）**：
+   - 保持零重型前端框架依赖（纯原生 SVG + `layouts/partials/hooks/body-end/interactive.html`），完整适配 Light/Dark 配色变量、`prefers-reduced-motion` 与移动端缩放；
+   - 通过灵动亲切的视觉表达（如微混喷嘴气泡与眨眼跳动氢火焰 `#flame-toy`、点击可触发声波涟漪的 V 型火焰面 `#vflame-toy`）把抽象的燃烧声学机理变得有趣易懂，同时页面正文保持极简留白。
 5. **PDF 与外部学术链接**：
    - 论文、海报、笔记 PDF 统一存放在 `static/uploads/`，使用规范命名与清晰按钮标签，确保无死链。
 

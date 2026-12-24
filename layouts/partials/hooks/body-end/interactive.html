@@ -1,5 +1,8 @@
 <script>
 (function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // 1. Jon Barron / Distill inline Abstract & BibTeX drawers
   document.addEventListener('click', function (e) {
     var toggleBtn = e.target.closest('[data-jb-toggle]');
@@ -56,193 +59,356 @@
     }
   });
 
-  // 2. Distill-inspired Interactive Mode Conversion Explorer (/research/)
-  function initEqrExplorer() {
-    var root = document.getElementById('eqr-explorer');
+  // 2. Cute Animated Micro-Mix Hydrogen Flame (#flame-toy)
+  function initFlameToy() {
+    var root = document.getElementById('flame-toy');
     if (!root) return;
 
-    var alphaInput = root.querySelector('[data-eqr="alpha"]');
-    var phaseInput = root.querySelector('[data-eqr="phase"]');
-    var alphaVal = root.querySelector('[data-eqr="alpha-val"]');
-    var phaseVal = root.querySelector('[data-eqr="phase-val"]');
-    var gainOut = root.querySelector('[data-eqr="gain-out"]');
-    var angleOut = root.querySelector('[data-eqr="angle-out"]');
-    var regimeOut = root.querySelector('[data-eqr="regime-out"]');
-    var playBtn = root.querySelector('[data-eqr="play"]');
+    var alphaInput = root.querySelector('[data-flame="alpha"]');
+    var phaseInput = root.querySelector('[data-flame="phase"]');
+    var alphaVal = root.querySelector('[data-flame="alpha-val"]');
+    var phaseVal = root.querySelector('[data-flame="phase-val"]');
+    var gainLabel = root.querySelector('[data-flame="gain-label"]');
+    var pauseBtn = root.querySelector('[data-flame="pause"]');
+    var presets = root.querySelectorAll('[data-flame-preset]');
 
-    var pathAir = root.querySelector('[data-eqr="path-air"]');
-    var pathFuel = root.querySelector('[data-eqr="path-fuel"]');
-    var pathPhi = root.querySelector('[data-eqr="path-phi"]');
-    var pathPhiFill = root.querySelector('[data-eqr="path-phi-fill"]');
+    var particlesGroup = root.querySelector('[data-flame="particles"]');
+    var outerPath = root.querySelector('[data-flame="outer"]');
+    var innerPath = root.querySelector('[data-flame="inner"]');
+    var auraEl = root.querySelector('[data-flame="aura"]');
+    var faceGroup = root.querySelector('[data-flame="face"]');
+    var eyeL = root.querySelector('[data-flame="eye-l"]');
+    var eyeR = root.querySelector('[data-flame="eye-r"]');
+    var shineL = root.querySelector('[data-flame="shine-l"]');
+    var shineR = root.querySelector('[data-flame="shine-r"]');
+    var mouthPath = root.querySelector('[data-flame="mouth"]');
+    var sparksGroup = root.querySelector('[data-flame="sparks"]');
 
-    var vecAir = root.querySelector('[data-eqr="vec-air"]');
-    var vecFuel = root.querySelector('[data-eqr="vec-fuel"]');
-    var vecPhi = root.querySelector('[data-eqr="vec-phi"]');
-    var vecGuide = root.querySelector('[data-eqr="vec-guide"]');
-    var dotAir = root.querySelector('[data-eqr="dot-air"]');
-    var dotFuel = root.querySelector('[data-eqr="dot-fuel"]');
-    var dotPhi = root.querySelector('[data-eqr="dot-phi"]');
-    var lblAir = root.querySelector('[data-eqr="lbl-air"]');
-    var lblFuel = root.querySelector('[data-eqr="lbl-fuel"]');
-    var lblPhi = root.querySelector('[data-eqr="lbl-phi"]');
+    var waveAir = root.querySelector('[data-flame="wave-air"]');
+    var waveFuel = root.querySelector('[data-flame="wave-fuel"]');
+    var wavePhi = root.querySelector('[data-flame="wave-phi"]');
 
-    var presets = root.querySelectorAll('[data-eqr-preset]');
-    var animPhase = 0;
-    var animId = null;
-    var lastTime = 0;
-
-    function degToRad(d) { return (d * Math.PI) / 180; }
-
-    function buildWave(fn) {
-      var x0 = 36, x1 = 446, yMid = 105, yAmp = 36, steps = 160;
-      var pts = [];
-      for (var i = 0; i <= steps; i++) {
-        var frac = i / steps;
-        var wt = frac * 4 * Math.PI + animPhase;
-        var x = x0 + frac * (x1 - x0);
-        var y = yMid - fn(wt) * yAmp;
-        pts.push((i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1));
-      }
-      return pts.join(' ');
+    // Create reusable SVG circles for air + fuel bubbles
+    var airDots = [];
+    for (var i = 0; i < 11; i++) {
+      var c = document.createElementNS(NS, 'circle');
+      c.setAttribute('r', i % 3 === 0 ? '3.3' : '2.6');
+      c.setAttribute('fill', 'var(--toy-air)');
+      c.setAttribute('opacity', '0.82');
+      particlesGroup.appendChild(c);
+      airDots.push({ el: c, u: i / 11, lane: (i % 3) - 1 });
     }
 
-    function render() {
-      var alpha = parseFloat(alphaInput.value);
-      var phaseDeg = parseFloat(phaseInput.value);
-      var dTheta = degToRad(phaseDeg);
-
-      alphaVal.textContent = alpha.toFixed(2);
-      phaseVal.textContent = Math.round(phaseDeg) + '°';
-
-      // Waveforms: u_a' = sin(wt), u_f' = alpha * sin(wt + dTheta), phi' = u_f' - u_a'
-      var airD = buildWave(function (wt) { return Math.sin(wt); });
-      var fuelD = buildWave(function (wt) { return alpha * Math.sin(wt + dTheta); });
-      var phiD = buildWave(function (wt) { return alpha * Math.sin(wt + dTheta) - Math.sin(wt); });
-
-      pathAir.setAttribute('d', airD);
-      pathFuel.setAttribute('d', fuelD);
-      pathPhi.setAttribute('d', phiD);
-      pathPhiFill.setAttribute('d', phiD + ' L446,105 L36,105 Z');
-      pathFuel.style.opacity = alpha < 0.01 ? '0.18' : '0.92';
-
-      // Complex phasor calculation: U_a = (1, 0), U_f = (alpha*cos(dTheta), alpha*sin(dTheta))
-      // Phi = U_f - U_a
-      var phiRe = alpha * Math.cos(dTheta) - 1;
-      var phiIm = alpha * Math.sin(dTheta);
-      var gain = Math.sqrt(phiRe * phiRe + phiIm * phiIm);
-      var phiAngle = (Math.atan2(phiIm, phiRe) * 180) / Math.PI;
-
-      gainOut.textContent = gain.toFixed(2);
-      angleOut.textContent = (phiAngle >= 0 ? '+' : '') + Math.round(phiAngle) + '°';
-
-      var regime = 'Non-stiff coupled modulation';
-      if (alpha < 0.04) {
-        regime = 'Stiff (choked) limit: φ′/φ̄ = −u′ₐ/ūₐ';
-      } else if (gain < 0.35) {
-        regime = 'Strong destructive interference (attenuated φ′)';
-      } else if (gain < 0.92) {
-        regime = 'Partial cancellation between u′_f and u′ₐ';
-      } else if (gain > 1.35) {
-        regime = 'Constructive amplification (non-stiff boost)';
-      }
-      regimeOut.textContent = regime;
-
-      // Phasor SVG geometry (center 110,105; unit radius = 38px)
-      var cx = 110, cy = 105, r = 38;
-      var rot = animPhase;
-      var ax = cx + r * Math.cos(rot);
-      var ay = cy - r * Math.sin(rot);
-      var fx = cx + r * alpha * Math.cos(dTheta + rot);
-      var fy = cy - r * alpha * Math.sin(dTheta + rot);
-      var px = cx + r * (alpha * Math.cos(dTheta + rot) - Math.cos(rot));
-      var py = cy - r * (alpha * Math.sin(dTheta + rot) - Math.sin(rot));
-
-      vecAir.setAttribute('x2', ax.toFixed(1));
-      vecAir.setAttribute('y2', ay.toFixed(1));
-      dotAir.setAttribute('cx', ax.toFixed(1));
-      dotAir.setAttribute('cy', ay.toFixed(1));
-      lblAir.setAttribute('x', (ax + 6).toFixed(1));
-      lblAir.setAttribute('y', (ay + 4).toFixed(1));
-
-      vecFuel.setAttribute('x2', fx.toFixed(1));
-      vecFuel.setAttribute('y2', fy.toFixed(1));
-      dotFuel.setAttribute('cx', fx.toFixed(1));
-      dotFuel.setAttribute('cy', fy.toFixed(1));
-      vecFuel.style.opacity = alpha < 0.01 ? '0' : '1';
-      dotFuel.style.opacity = alpha < 0.01 ? '0' : '1';
-      lblFuel.style.opacity = alpha < 0.01 ? '0' : '1';
-      lblFuel.setAttribute('x', (fx + 6).toFixed(1));
-      lblFuel.setAttribute('y', (fy - 5).toFixed(1));
-
-      // Guide from u_a to u_f (illustrating vector difference u_f - u_a)
-      vecGuide.setAttribute('x1', ax.toFixed(1));
-      vecGuide.setAttribute('y1', ay.toFixed(1));
-      vecGuide.setAttribute('x2', fx.toFixed(1));
-      vecGuide.setAttribute('y2', fy.toFixed(1));
-      vecGuide.style.opacity = alpha < 0.01 ? '0' : '0.45';
-
-      vecPhi.setAttribute('x2', px.toFixed(1));
-      vecPhi.setAttribute('y2', py.toFixed(1));
-      dotPhi.setAttribute('cx', px.toFixed(1));
-      dotPhi.setAttribute('cy', py.toFixed(1));
-      lblPhi.setAttribute('x', (px + (px < cx ? -22 : 7)).toFixed(1));
-      lblPhi.setAttribute('y', (py + (py < cy ? -6 : 14)).toFixed(1));
+    var fuelDots = [];
+    for (var j = 0; j < 7; j++) {
+      var f = document.createElementNS(NS, 'circle');
+      f.setAttribute('r', '2.8');
+      f.setAttribute('fill', 'var(--toy-fuel)');
+      particlesGroup.appendChild(f);
+      fuelDots.push({ el: f, u: j / 7 });
     }
 
-    function updatePresetHighlight() {
+    var sparkDots = [];
+    for (var s = 0; s < 4; s++) {
+      var sp = document.createElementNS(NS, 'circle');
+      sp.setAttribute('r', '2');
+      sp.setAttribute('fill', 'var(--flame-inner)');
+      sparksGroup.appendChild(sp);
+      sparkDots.push({ el: sp, offset: s * 0.25 });
+    }
+
+    var t = 0;
+    var paused = prefersReduced;
+    var last = performance.now();
+
+    function syncPresets() {
       var a = parseFloat(alphaInput.value);
       var p = parseFloat(phaseInput.value);
       presets.forEach(function (btn) {
-        var pa = parseFloat(btn.getAttribute('data-alpha'));
-        var pp = parseFloat(btn.getAttribute('data-phase'));
-        var match = Math.abs(a - pa) < 0.02 && Math.abs(p - pp) < 2;
+        var match = Math.abs(a - parseFloat(btn.getAttribute('data-alpha'))) < 0.02 &&
+                    Math.abs(p - parseFloat(btn.getAttribute('data-phase'))) < 2;
         btn.classList.toggle('is-active', match);
       });
     }
-
-    alphaInput.addEventListener('input', function () { updatePresetHighlight(); render(); });
-    phaseInput.addEventListener('input', function () { updatePresetHighlight(); render(); });
 
     presets.forEach(function (btn) {
       btn.addEventListener('click', function () {
         alphaInput.value = btn.getAttribute('data-alpha');
         phaseInput.value = btn.getAttribute('data-phase');
-        updatePresetHighlight();
-        render();
+        syncPresets();
+        if (paused) draw(0);
       });
     });
 
-    if (playBtn) {
-      playBtn.addEventListener('click', function () {
-        if (animId) {
-          cancelAnimationFrame(animId);
-          animId = null;
-          playBtn.textContent = 'Animate cycle';
-          playBtn.classList.remove('is-active');
-        } else {
-          lastTime = performance.now();
-          playBtn.textContent = 'Pause';
-          playBtn.classList.add('is-active');
-          var tick = function (now) {
-            var dt = Math.min((now - lastTime) / 1000, 0.05);
-            lastTime = now;
-            animPhase = (animPhase + dt * 1.45) % (2 * Math.PI);
-            render();
-            animId = requestAnimationFrame(tick);
-          };
-          animId = requestAnimationFrame(tick);
-        }
+    alphaInput.addEventListener('input', function () { syncPresets(); if (paused) draw(0); });
+    phaseInput.addEventListener('input', function () { syncPresets(); if (paused) draw(0); });
+
+    if (pauseBtn) {
+      pauseBtn.textContent = paused ? 'Play' : 'Pause';
+      pauseBtn.addEventListener('click', function () {
+        paused = !paused;
+        pauseBtn.textContent = paused ? 'Play' : 'Pause';
+        pauseBtn.classList.toggle('is-active', paused);
+        if (!paused) last = performance.now();
       });
     }
 
-    updatePresetHighlight();
-    render();
+    function flameTeardrop(len, halfW, sway) {
+      // Horizontal flame attached at x = -54 (burner exit), pointing right
+      var x0 = -54;
+      var tipX = x0 + len;
+      var tipY = sway;
+      return (
+        'M ' + x0 + ',' + (-halfW * 0.62) +
+        ' C ' + (x0 + len * 0.28) + ',' + (-halfW * 1.15) +
+        ' ' + (x0 + len * 0.72) + ',' + (-halfW * 0.62 + sway * 0.45) +
+        ' ' + tipX.toFixed(1) + ',' + tipY.toFixed(1) +
+        ' C ' + (x0 + len * 0.72) + ',' + (halfW * 0.62 + sway * 0.45) +
+        ' ' + (x0 + len * 0.28) + ',' + (halfW * 1.15) +
+        ' ' + x0 + ',' + (halfW * 0.62) + ' Z'
+      );
+    }
+
+    function buildWave(fn) {
+      var x0 = 354, x1 = 604, y0 = 104, amp = 26, n = 90;
+      var out = [];
+      for (var k = 0; k <= n; k++) {
+        var frac = k / n;
+        var wt = frac * 4 * Math.PI - t;
+        var x = x0 + frac * (x1 - x0);
+        var y = y0 - fn(wt) * amp;
+        out.push((k === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1));
+      }
+      return out.join(' ');
+    }
+
+    function draw(dt) {
+      var alpha = parseFloat(alphaInput.value);
+      var phaseDeg = parseFloat(phaseInput.value);
+      var dTheta = (phaseDeg * Math.PI) / 180;
+
+      alphaVal.textContent = alpha.toFixed(2);
+      phaseVal.textContent = Math.round(phaseDeg) + '°';
+
+      var gain = Math.sqrt(1 + alpha * alpha - 2 * alpha * Math.cos(dTheta));
+      gainLabel.textContent = '|φ′| = ' + gain.toFixed(2);
+
+      // Instantaneous perturbations at burner exit
+      var ua = Math.sin(t);
+      var uf = alpha * Math.sin(t + dTheta);
+      var phi = uf - ua; // normalized equivalence ratio fluctuation
+
+      // Advance air particles inside duct (x: 24 -> 182)
+      var airSpeed = 0.28 * (1 + 0.34 * ua);
+      airDots.forEach(function (d) {
+        d.u = (d.u + dt * airSpeed + 1) % 1;
+        var x = 22 + d.u * 162;
+        var y = 103 + d.lane * 15 + Math.sin(d.u * 8 - t * 1.5) * 2.5;
+        d.el.setAttribute('cx', x.toFixed(1));
+        d.el.setAttribute('cy', y.toFixed(1));
+      });
+
+      // Advance fuel bubbles up side injector and curving into crossflow
+      var fuelSpeed = 0.34 * (1 + 0.45 * uf);
+      fuelDots.forEach(function (d) {
+        d.u = (d.u + dt * fuelSpeed + 1) % 1;
+        var x, y;
+        if (d.u < 0.38) {
+          var p = d.u / 0.38;
+          x = 93 + Math.sin(p * 6 + t) * 1.6;
+          y = 172 - p * 44;
+        } else {
+          var q = (d.u - 0.38) / 0.62;
+          x = 93 + q * 94;
+          y = 128 - Math.pow(q, 0.65) * 26 + Math.sin(q * 6 - t) * 3;
+        }
+        var r = 2.0 + alpha * 1.55 * (0.75 + 0.25 * Math.sin(t + dTheta));
+        d.el.setAttribute('cx', x.toFixed(1));
+        d.el.setAttribute('cy', y.toFixed(1));
+        d.el.setAttribute('r', Math.max(1.2, r).toFixed(1));
+        d.el.setAttribute('opacity', alpha < 0.02 ? '0.15' : '0.92');
+      });
+
+      // Cute flame breathing & wiggling driven by phi'
+      var breath = Math.max(-0.45, Math.min(0.65, phi * 0.26));
+      var len = 102 * (1 + breath);
+      var halfW = 30 * (1 + breath * 0.55);
+      var sway = Math.sin(t * 2.1) * (3.5 + gain * 2.5);
+
+      outerPath.setAttribute('d', flameTeardrop(len, halfW, sway));
+      innerPath.setAttribute('d', flameTeardrop(len * 0.64, halfW * 0.54, sway * 0.55));
+      auraEl.setAttribute('rx', (48 + breath * 22).toFixed(1));
+      auraEl.setAttribute('ry', (38 + breath * 14).toFixed(1));
+
+      // Cute blinking & upright expression inside the flame belly
+      var blinkCycle = (t * 0.45) % 4.5;
+      var blinking = (blinkCycle > 4.28 && blinkCycle < 4.44);
+      var eyeRy = blinking ? 0.45 : 2.7;
+      var faceShiftX = breath * 14;
+      faceGroup.setAttribute('transform', 'translate(' + faceShiftX.toFixed(1) + ',' + (sway * 0.2).toFixed(1) + ')');
+      eyeL.setAttribute('ry', eyeRy.toFixed(2));
+      eyeR.setAttribute('ry', eyeRy.toFixed(2));
+      if (shineL) shineL.setAttribute('opacity', blinking ? '0' : '1');
+      if (shineR) shineR.setAttribute('opacity', blinking ? '0' : '1');
+
+      // Surprised little "o" mouth when strongly oscillating, happy smile when calm
+      if (Math.abs(phi) > 1.15) {
+        mouthPath.setAttribute('d', 'M -15 2.4 A 2.5 2.5 0 1 1 -15.01 2.4 Z');
+      } else {
+        mouthPath.setAttribute('d', 'M -18.5 3.5 Q -15 7.2 -11.5 3.5');
+      }
+
+      // Little floating sparks off the flame tip
+      sparkDots.forEach(function (sp, idx) {
+        var age = ((t * 0.32) + sp.offset) % 1;
+        var sx = -54 + len * 0.72 + age * (34 + gain * 16);
+        var sy = (idx % 2 === 0 ? -1 : 1) * (8 + age * 14) + Math.sin(age * 6 + idx) * 4;
+        sp.el.setAttribute('cx', sx.toFixed(1));
+        sp.el.setAttribute('cy', sy.toFixed(1));
+        sp.el.setAttribute('r', ((1 - age) * (1.8 + gain * 0.6)).toFixed(1));
+        sp.el.setAttribute('opacity', ((1 - age) * 0.75).toFixed(2));
+      });
+
+      // Live right-hand waveforms
+      waveAir.setAttribute('d', buildWave(function (wt) { return Math.sin(wt); }));
+      waveFuel.setAttribute('d', buildWave(function (wt) { return alpha * Math.sin(wt + dTheta); }));
+      wavePhi.setAttribute('d', buildWave(function (wt) { return alpha * Math.sin(wt + dTheta) - Math.sin(wt); }));
+      waveFuel.style.opacity = alpha < 0.02 ? '0.18' : '0.9';
+    }
+
+    function loop(now) {
+      var dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      if (!paused) {
+        t += dt * 2.4;
+        draw(dt);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    syncPresets();
+    draw(0);
+    requestAnimationFrame(loop);
+  }
+
+  // 3. Cute Tap-to-Puff V-Flame Kinematics (#vflame-toy)
+  function initVFlameToy() {
+    var root = document.getElementById('vflame-toy');
+    if (!root) return;
+
+    var leftArm = root.querySelector('[data-vflame="left-arm"]');
+    var rightArm = root.querySelector('[data-vflame="right-arm"]');
+    var leftGlow = root.querySelector('[data-vflame="left-glow"]');
+    var rightGlow = root.querySelector('[data-vflame="right-glow"]');
+    var ringsGroup = root.querySelector('[data-vflame="rings"]');
+    var sparksGroup = root.querySelector('[data-vflame="sparks"]');
+
+    var puffs = [];
+    var t = 0;
+    var last = performance.now();
+
+    function spawnPuff() {
+      var ring = document.createElementNS(NS, 'ellipse');
+      ring.setAttribute('cx', '280');
+      ring.setAttribute('cy', '108');
+      ring.setAttribute('rx', '10');
+      ring.setAttribute('ry', '4');
+      ring.setAttribute('fill', 'none');
+      ring.setAttribute('stroke', 'var(--toy-air)');
+      ring.setAttribute('stroke-width', '1.6');
+      ringsGroup.appendChild(ring);
+      puffs.push({ age: 0, el: ring });
+    }
+
+    root.addEventListener('click', spawnPuff);
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        spawnPuff();
+      }
+    });
+
+    // Little tip sparkles
+    var tipDots = [];
+    for (var i = 0; i < 4; i++) {
+      var d = document.createElementNS(NS, 'circle');
+      d.setAttribute('r', '2.1');
+      d.setAttribute('fill', 'var(--flame-inner)');
+      sparksGroup.appendChild(d);
+      tipDots.push({ el: d, side: i < 2 ? -1 : 1, off: (i % 2) * 0.5 });
+    }
+
+    function buildArm(side) {
+      var pts = [];
+      var steps = 36;
+      for (var k = 0; k <= steps; k++) {
+        var s = k / steps; // 0 at anchor (280,108), 1 at tip
+        var y = 108 - s * 86;
+        var baseX = 280 + side * (s * 112);
+        // Gentle steady harmonic convection along flame sheet
+        var wrinkle = Math.sin(s * 9.5 - t * 3.1) * (2.6 + s * 4.5);
+        // Add interactive puff wave packets traveling upward
+        for (var p = 0; p < puffs.length; p++) {
+          var dist = s - puffs[p].age * 1.15;
+          var env = Math.exp(-(dist * dist) / 0.022) * (1 - puffs[p].age * 0.55);
+          wrinkle += Math.sin(dist * 24) * env * 15;
+        }
+        var x = baseX + side * wrinkle * s;
+        pts.push((k === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1));
+      }
+      return pts.join(' ');
+    }
+
+    function tick(now) {
+      var dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      if (!prefersReduced) t += dt;
+
+      for (var i = puffs.length - 1; i >= 0; i--) {
+        puffs[i].age += dt * 0.95;
+        if (puffs[i].age >= 1.15) {
+          if (puffs[i].el.parentNode) puffs[i].el.parentNode.removeChild(puffs[i].el);
+          puffs.splice(i, 1);
+        } else {
+          var a = puffs[i].age;
+          puffs[i].el.setAttribute('cy', (108 - a * 88).toFixed(1));
+          puffs[i].el.setAttribute('rx', (12 + a * 96).toFixed(1));
+          puffs[i].el.setAttribute('ry', (4 + a * 10).toFixed(1));
+          puffs[i].el.setAttribute('opacity', Math.max(0, (1 - a) * 0.65).toFixed(2));
+        }
+      }
+
+      var ld = buildArm(-1);
+      var rd = buildArm(1);
+      leftArm.setAttribute('d', ld);
+      rightArm.setAttribute('d', rd);
+      leftGlow.setAttribute('d', ld);
+      rightGlow.setAttribute('d', rd);
+
+      tipDots.forEach(function (dot) {
+        var u = ((t * 0.45) + dot.off) % 1;
+        var cx = 280 + dot.side * (112 + u * 16 + Math.sin(u * 6) * 4);
+        var cy = 22 - u * 14;
+        dot.el.setAttribute('cx', cx.toFixed(1));
+        dot.el.setAttribute('cy', cy.toFixed(1));
+        dot.el.setAttribute('opacity', ((1 - u) * 0.7).toFixed(2));
+      });
+
+      requestAnimationFrame(tick);
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  function boot() {
+    initFlameToy();
+    initVFlameToy();
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initEqrExplorer);
+    document.addEventListener('DOMContentLoaded', boot);
   } else {
-    initEqrExplorer();
+    boot();
   }
 })();
 </script>

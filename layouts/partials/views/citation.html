@@ -39,14 +39,9 @@
   </a>
 
   <div class="jb-body">
-    <div class="jb-header">
-      <h3 class="jb-title">
-        <a href="{{ $item.RelPermalink }}">{{ $item.Title }}</a>
-      </h3>
-      {{ with $item.Params.venue_badge }}
-        <span class="jb-venue-badge">{{ . }}</span>
-      {{ end }}
-    </div>
+    <h3 class="jb-title">
+      <a href="{{ $item.RelPermalink }}">{{ $item.Title }}</a>
+    </h3>
 
     <div class="jb-authors article-metadata li-cite-author">
       {{- partial "page_metadata_authors" $item -}}
@@ -61,7 +56,7 @@
         {{- $item.Params.event | markdownify -}}
       {{ end }}
       {{ if and $year (not (in ($item.Params.publication | default "") $year)) }}
-        <span class="jb-year">· {{ $year }}</span>
+        <span class="jb-year">, {{ $year }}</span>
       {{ end }}
     </div>
 
