@@ -13,11 +13,19 @@ pager: false
 commentable: true
 ---
 
-My research explores why clean flames—especially pure-hydrogen flames—sometimes start to sing, oscillate, and couple with acoustics inside a combustor. Here is a brief visual tour of the physics I study.
+<figure class="research-hero-art">
+  <div class="research-art-frame">
+    <img src="/uploads/Images/research-hero-thermoacoustics.jpg" alt="Ink and watercolor illustration of acoustic waves coupling with a micro-mix hydrogen flame inside a glass combustor" />
+  </div>
+</figure>
+
+<p class="research-lead">
+  Why do clean hydrogen flames sometimes start to sing, oscillate, and couple with acoustics inside a combustor? Here is a visual walk through the thermoacoustic and flow physics I study—both in the lab and on paper.
+</p>
 
 ### Mode Conversion: Acoustics to Equivalence Ratio
 
-To burn pure hydrogen safely without flashback, **micro-mix** burners inject fuel right near the exit for rapid local mixing. Because mixing happens over a short distance, acoustic waves modulate both air ({{< math >}}$u_a${{< /math >}}) and—when the fuel line is non-stiff—fuel ({{< math >}}$u_f${{< /math >}}), creating equivalence ratio fluctuations:
+To burn pure hydrogen safely without flashback, **micro-mix** burners inject fuel right near the exit for rapid local mixing. Because mixing happens over a short distance, acoustic waves modulate both air ({{< math >}}$u_a${{< /math >}}) and—when the fuel line is non-stiff—fuel ({{< math >}}$u_f${{< /math >}}), generating equivalence ratio fluctuations:
 
 <div class="research-equation">
 {{< math >}}
@@ -132,25 +140,41 @@ A multi-nozzle micro-mix burner subjected to acoustic excitation at 1.4 kHz:
 - MultiNozzle_1400Hz.mp4
 -->
 
-### Self-Excited Oscillations
+### Self-Excited Oscillations: When the Flame Sings
 
-High-speed {{< math >}}$\mathrm{OH}^*${{< /math >}} chemiluminescence imaging captures unsteady heat release during self-excited thermoacoustic oscillations in a multi-nozzle micro-mix hydrogen burner:
+When unsteady heat release falls in phase with pressure oscillations, the flame feeds energy back into the sound field—closing a self-excited thermoacoustic feedback loop. High-speed {{< math >}}$\mathrm{OH}^*${{< /math >}} chemiluminescence imaging captures this limit cycle in a multi-nozzle micro-mix hydrogen burner:
 
-<figure class="research-media">
-  <div class="research-video-wrap">
-    {{< video src="Oscillations.mp4" controls="yes" >}}
-  </div>
-  <figcaption><strong>Video 1.</strong> Self-excited oscillation snapshot (OH* chemiluminescence) in a multi-nozzle micro-mix burner.</figcaption>
-</figure>
+<div class="research-split">
+  <figure class="research-split-art">
+    <div class="research-art-frame">
+      <img src="/uploads/Images/research-rayleigh-loop.jpg" alt="Ink and watercolor diagram of the thermoacoustic feedback loop connecting flow perturbations, unsteady flame heat release, and acoustic waves" loading="lazy" />
+    </div>
+    <figcaption><strong>The Feedback Dance.</strong> Flow &amp; mixture perturbations → unsteady heat release → acoustic ripples feeding back upstream.</figcaption>
+  </figure>
+
+  <figure class="research-media research-split-video">
+    <div class="research-video-wrap">
+      {{< video src="Oscillations.mp4" controls="yes" >}}
+    </div>
+    <figcaption><strong>Video 1.</strong> High-speed OH* chemiluminescence of self-excited oscillations in a multi-nozzle micro-mix burner.</figcaption>
+  </figure>
+</div>
 
 <!--
 Quasi-periodic oscillation figure reserved for future addition:
 /uploads/Images/Quasi_Period_Oscillations.png
 -->
 
-### Flame-Front Kinematics
+### Optical Diagnostics & Flame-Front Kinematics
 
-Using 10 kHz Mie scattering ({{< math >}}$\mathrm{SiO}_2${{< /math >}} seeding, 532 nm laser) alongside G-equation modeling, I track instantaneous flame fronts as acoustic wrinkles convect upward along the flame sheet.
+To see the exact shape of a moving flame front, a 532 nm laser sheet slices through {{< math >}}$\mathrm{SiO}_2${{< /math >}}-seeded gas at 10 kHz: dense Mie-scattering tracer particles light up the unburned reactants and vanish across the flame sheet, letting us track instantaneous flame wrinkles and compare them with G-equation theory.
+
+<figure class="research-figure">
+  <div class="research-art-frame">
+    <img src="/uploads/Images/research-laser-diagnostics.jpg" alt="Ink and watercolor cutaway illustration of a 532 nm green laser sheet slicing a hydrogen V-flame for high-speed Mie scattering imaging" loading="lazy" />
+  </div>
+  <figcaption><strong>Optical Bench Sketch.</strong> A 532 nm green laser sheet illuminates seeded unburned gas around a rod-stabilized V-flame for 10 kHz imaging.</figcaption>
+</figure>
 
 <div id="vflame-toy" class="cute-lab cute-lab-compact" role="button" tabindex="0" aria-label="Interactive V-flame animation. Click to send an acoustic puff upward.">
   <div class="cute-lab-head">

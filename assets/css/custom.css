@@ -771,8 +771,81 @@ html.dark .prose a.note-pill:hover {
 }
 
 /* --------------------------------------------------------------------------
-   7. Research Figures, Videos & Cute Interactive Physics Sketches
+   7. Research Art Plates, Side-by-Side Split, Videos & Cute Sketches
    -------------------------------------------------------------------------- */
+.research-hero-art {
+  margin: 0 0 1.25rem !important;
+}
+
+.research-lead {
+  font-family: var(--font-editorial);
+  font-size: 1.08rem;
+  line-height: 1.68;
+  color: #334155;
+  margin-bottom: 1.5rem !important;
+}
+
+html.dark .research-lead {
+  color: #cbd5e1;
+}
+
+.research-art-frame {
+  background-color: #f9faf8;
+  border: 1px solid var(--hairline-light);
+  border-radius: 0.9rem;
+  overflow: hidden;
+  box-shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+}
+
+html.dark .research-art-frame {
+  background-color: #f4f6f4;
+  border-color: rgba(148, 163, 184, 0.28);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+}
+
+.prose .research-art-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 !important;
+}
+
+.research-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+  align-items: start;
+  margin: 1.4rem 0 1.9rem;
+}
+
+@media (min-width: 680px) {
+  .research-split {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 1.5rem;
+    align-items: center;
+  }
+}
+
+.research-split figure {
+  margin: 0 !important;
+}
+
+.research-split .research-video-wrap video {
+  max-height: 360px;
+}
+
+.prose .research-split figcaption {
+  margin-top: 0.6rem;
+  text-align: center;
+  font-size: 0.82rem;
+  line-height: 1.52;
+  color: #64748b;
+}
+
+html.dark .prose .research-split figcaption {
+  color: #94a3b8;
+}
+
 .research-figure,
 .research-media {
   margin: 1.5rem 0 1.9rem;
