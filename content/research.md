@@ -1,6 +1,7 @@
 ---
 title: 'Research'
 date: 2024-05-19
+draft: true
 
 design:
   spacing: '2rem'

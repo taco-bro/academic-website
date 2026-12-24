@@ -48,23 +48,22 @@
 ### 配置层 (`config/_default/`)
 - `hugo.yaml`：站点标题、`baseURL`、语言、分页、RSS/HTML 输出、图片压缩参数（Lanczos, quality 90）。
 - `params.yaml`：外观（`mode: system`、`color: emerald`）、固定顶部导航栏、CC 协议页脚、日期格式、数学公式、隐私与评论/统计配置。
-- `menus.yaml`：顶部主导航，当前启用 5 项：
+- `menus.yaml`：顶部主导航，当前启用 4 项（`Research` 已暂时注释隐藏）：
   1. `Bio` (`/`)
   2. `Papers` (`/#papers`)
-  3. `Research` (`research/`)
-  4. `Experience` (`experience/`)
-  5. `Notes` (`notes/`)
+  3. `Experience` (`experience/`)
+  4. `Notes` (`notes/`)
 - `module.yaml`：Hugo Modules 导入与自定义挂载点（`layouts/`、`assets/`、`hugo-blox/blox/`）。
 
 ### 内容层 (`content/`)
 - `_index.md`：首页（`type: landing`），保持精简个人主页结构（不设课题组式 News 栏目），由 3 个区块组成：
-  1. `resume-biography-3`（暗色背景图 `assets/media/background.jpg` + 第一人称 `admin` 个人简介，内链至 Research 与 Notes）
+  1. `resume-biography-3`（暗色背景图 `assets/media/background.jpg` + `admin` 原版个人简介）
   2. `Publications`（`collection`，`view: citation`，Jon Barron 风格左侧缩略图/编辑部铭牌 + 右侧标题/作者/期刊/1 句话 TL;DR + 内联 Abstract & BibTeX 抽屉，来源 `content/publication/`）
   3. `Talks & Presentations`（`collection`，`view: citation`，同上视觉缩略图与内联交互样式，来源 `content/presentations/`）
 - `authors/admin/_index.md`：个人简介、头衔、机构、社交链接、研究兴趣、教育经历、技能、爱好与 `avatar.jpg`。
 - `experience.md`：履历页（`resume-experience` 教育经历优先 + `resume-skills` 隐藏百分比）。
 - `notes.md`：单列精简版科研与课程笔记清单（不细分多层分类，保持单屏高扫读效率，采用 `.note-list`、轻量化等宽主题标签 `.note-topic` 与胶囊标签直链 `static/uploads/` PDF 及代码仓库，开启评论）。
-- `research.md`：精简个人风格研究可视化导览，配有 3 张 ***Nature* 期刊精密科学制图风格**的定制插画（`static/uploads/Images/research-hero-thermoacoustics.jpg`、`research-rayleigh-loop.jpg`、`research-laser-diagnostics.jpg`）、两枚轻量可爱的原生 SVG 物理微动画（`#flame-toy` 会眨眼跳动的微混氢火焰、`#vflame-toy` 可点击发射声波涟漪的 V 型火焰面）、图文并排的实验视频展示（`.research-split`）以及学术机理图与 KaTeX 公式（开启评论）。
+- `research.md`：（**当前已通过 `draft: true` 与 `menus.yaml` 注释暂时隐藏，素材与代码均完整保留**）精简个人风格研究可视化导览，配有 3 张 ***Nature* 期刊精密科学制图风格**的定制插画（`static/uploads/Images/research-hero-thermoacoustics.jpg`、`research-rayleigh-loop.jpg`、`research-laser-diagnostics.jpg`）、两枚轻量可爱的原生 SVG 物理微动画（`#flame-toy`、`#vflame-toy`）、图文并排的实验视频展示（`.research-split`）以及学术机理图与 KaTeX 公式。
 - `publication/`：期刊论文与工作论文（目前 3 篇：*Energy* 2026、*Proceedings of the Combustion Institute* 2026、Working Paper；已统一纯 DOI、补充 `venue_badge`/`tldr` 与 `cite.bib`）。
 - `presentations/`：会议报告与学术海报（目前 3 篇：ASPACC 2025、TP 2025 Summer School Poster、41st International Symposium on Combustion WIPP 2026；均配有视觉缩略图、`venue_badge`/`tldr` 及 `cite.bib`）。
 - `project_EQR/`、`project_hydrogen/`、`myNotes/BurgersEq/`：细分项目与笔记目录（修改前需核对站内引用）。
@@ -93,6 +92,7 @@
 
 ## 7. 变更记录
 
+- **2026-12-24（恢复原版 About Me 并暂时隐藏 Research 页）**：将 `content/authors/admin/_index.md` 的 `About Me` 完整还原为原始文案；通过 `config/_default/menus.yaml` 注释导航项与 `content/research.md` 设置 `draft: true` 暂时隐藏 Research 页面（源码与插画资产保留，后续随时可重新上线）。
 - **2026-12-24（Research 插画重绘为 Nature 精密科学风格）**：按站长审美偏好，将 `Research` 页全部 3 张定制插画由水彩手绘重绘为 ***Nature* / *Nature Energy* / *Nature Photonics*** 精密科学 3D 剖视与光学实验制图风格（纯白 `#FFFFFF` 净底、金属/石英玻璃物理质感、零文字防乱码），并同步更新画框背景与图注。
 - **2026-12-24（Research 页 Nano Banana 定制科研水彩插画升级）**：使用 Nano Banana 绘制 3 张风格统一的手绘墨线水彩科研插画（顶部热声燃烧管主视觉、热声反馈循环图、532 nm 激光片光 Mie 散射诊断光路图），并升级 `content/research.md` 排版：顶部全宽插画与衬线导语、自激振荡区采用“反馈循环插画 + 竖屏 OH* 实验视频”双栏并排（`.research-split`），与原有两枚可爱物理微动画和学术机理图形成完整个人视觉叙事。
 - **2026-12-24（去课题组化 + 可爱物理微动画）**：移除首页 `News` 区块与论文标题旁机构风徽章，将自我介绍切换为自然第一人称口吻，强化个人主页辨识度；大幅精简 `content/research.md`（去除三栏元数据表、小节目录条与多余参数徽章），新增两枚轻量可爱的原生 SVG 物理微动画——会呼吸眨眼的微混氢火焰喷嘴动画（`#flame-toy`，联动空气/燃料气泡与当量比波形）和可点击发射声波涟漪的 V 型火焰面动画（`#vflame-toy`）。
