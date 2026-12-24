@@ -29,12 +29,15 @@ html {
    1. Sticky Header & Navigation
    -------------------------------------------------------------------------- */
 #site-header {
+  background-color: rgba(255, 255, 255, 0.86);
   border-bottom: 1px solid var(--hairline-light);
   backdrop-filter: saturate(140%) blur(12px);
   -webkit-backdrop-filter: saturate(140%) blur(12px);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 html.dark #site-header {
+  background-color: rgba(15, 23, 42, 0.86);
   border-bottom-color: var(--hairline-dark);
 }
 
@@ -54,6 +57,10 @@ html.dark #site-header {
   transition: color 0.18s ease;
 }
 
+html.dark #site-header .nav-link {
+  color: #cbd5e1;
+}
+
 #site-header .nav-link:hover,
 #site-header .nav-link.active {
   color: rgb(var(--color-primary-700));
@@ -65,22 +72,35 @@ html.dark #site-header .nav-link.active {
 }
 
 @media (max-width: 640px) {
+  #site-header .navbar {
+    padding-left: 0.65rem;
+    padding-right: 0.65rem;
+  }
+
   #site-header .navbar-brand {
     display: inline-block;
-    max-width: calc(100vw - 9.25rem);
+    max-width: calc(100vw - 11.75rem);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: 0.92rem;
+    font-size: 0.86rem;
     line-height: 1.3;
     vertical-align: middle;
+  }
+
+  #site-header #search_toggle,
+  #site-header .order-1 > div {
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
   }
 }
 
 /* --------------------------------------------------------------------------
-   2. Editorial Typography Accents
+   2. Editorial Typography Accents & Section Rhythm
    -------------------------------------------------------------------------- */
 .blox-collection .text-3xl,
+.blox-resume-experience .text-3xl,
+.blox-resume-skills .text-3xl,
 article main > h1.text-4xl,
 .blox-resume-biography-3 .portrait-title .text-3xl {
   font-family: var(--font-editorial);
@@ -89,9 +109,20 @@ article main > h1.text-4xl,
   letter-spacing: -0.02em;
 }
 
-.blox-collection .text-3xl {
+.blox-collection .text-3xl,
+.blox-resume-experience .text-3xl,
+.blox-resume-skills .text-3xl {
   font-size: clamp(1.65rem, 2.3vw, 2rem);
   line-height: 1.2;
+}
+
+.blox-collection .mb-6.text-3xl {
+  margin-bottom: 0.35rem;
+}
+
+.blox-collection .mt-16 {
+  margin-top: 1.4rem !important;
+  max-width: 820px;
 }
 
 /* --------------------------------------------------------------------------
@@ -272,10 +303,14 @@ html.dark .jb-thumb-link:hover .jb-thumb {
 
 .jb-thumb-media {
   background-color: #ffffff;
-  padding: 0.3rem;
+  padding: 0.35rem;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+html.dark .jb-thumb-media {
+  background-color: #f1f5f9;
 }
 
 .jb-thumb-media img {
@@ -287,6 +322,10 @@ html.dark .jb-thumb-link:hover .jb-thumb {
   border-radius: 0.25rem;
 }
 
+html.dark .jb-thumb-media img {
+  filter: brightness(0.95) contrast(1.02);
+}
+
 .jb-thumb-media.jb-thumb-cover {
   padding: 0;
   background-color: #0f172a;
@@ -295,6 +334,7 @@ html.dark .jb-thumb-link:hover .jb-thumb {
 .jb-thumb-media.jb-thumb-cover img {
   object-fit: cover;
   border-radius: 0;
+  filter: none;
 }
 
 .jb-thumb-plate {
@@ -304,13 +344,32 @@ html.dark .jb-thumb-link:hover .jb-thumb {
   justify-content: space-between;
   padding: 0.78rem 0.88rem;
   background-color: var(--surface-subtle-light);
-  background-image: radial-gradient(rgba(15, 23, 42, 0.07) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(15, 23, 42, 0.065) 1px, transparent 1px);
   background-size: 12px 12px;
+  color: rgb(var(--color-primary-700));
 }
 
 html.dark .jb-thumb-plate {
   background-color: rgba(15, 23, 42, 0.65);
   background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+  color: rgb(var(--color-primary-300));
+}
+
+.jb-plate-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.35rem;
+  width: 100%;
+  height: 36px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.jb-plate-kicker,
+.jb-plate-label {
+  position: relative;
+  z-index: 1;
 }
 
 .jb-plate-kicker {
@@ -453,6 +512,7 @@ html.dark .jb-tldr {
   font-size: 0.76rem;
   font-weight: 500;
   line-height: 1.35;
+  text-transform: none !important;
   border: 1px solid rgba(15, 23, 42, 0.14);
   background-color: transparent;
   color: #1e293b;
@@ -665,12 +725,23 @@ html.dark .note-list {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  padding: 0.82rem 0;
+  padding: 0.82rem 0.45rem;
+  margin: 0 -0.45rem;
+  border-radius: 0.375rem;
   border-bottom: 1px solid var(--hairline-light);
+  transition: background-color 0.16s ease;
+}
+
+.note-item:hover {
+  background-color: rgba(15, 23, 42, 0.025);
 }
 
 html.dark .note-item {
   border-bottom-color: var(--hairline-dark);
+}
+
+html.dark .note-item:hover {
+  background-color: rgba(148, 163, 184, 0.06);
 }
 
 @media (min-width: 640px) {
@@ -688,10 +759,23 @@ html.dark .note-item {
 }
 
 .note-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
   font-weight: 500;
   font-size: 0.94rem;
   line-height: 1.5;
   color: #0f172a;
+}
+
+@media (min-width: 640px) {
+  .note-title {
+    display: grid;
+    grid-template-columns: 5.8rem minmax(0, 1fr);
+    gap: 0.65rem;
+    align-items: baseline;
+  }
 }
 
 html.dark .note-title {
@@ -700,21 +784,33 @@ html.dark .note-title {
 
 .note-topic {
   display: inline-block;
-  margin-right: 0.45rem;
+  justify-self: start;
   font-family: var(--font-mono-tech);
   font-size: 0.68rem;
   font-weight: 500;
   letter-spacing: 0.02em;
   color: var(--ink-muted-light);
-  padding: 0.08rem 0.38rem;
+  padding: 0.08rem 0.42rem;
   border-radius: 0.25rem;
   background-color: rgba(15, 23, 42, 0.05);
-  vertical-align: 1px;
+  white-space: nowrap;
 }
 
 html.dark .note-topic {
   color: var(--ink-muted-dark);
   background-color: rgba(148, 163, 184, 0.12);
+}
+
+.note-text {
+  min-width: 0;
+}
+
+/* Prevent mobile docs sidebar from leaking when resizing from desktop */
+@media (max-width: 1023px) {
+  .hb-sidebar-container:not(.open) {
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 
 .prose .note-title a {
@@ -1090,4 +1186,119 @@ html.dark .cute-slider-row strong {
 
 html.dark .cute-slider-row input[type="range"] {
   accent-color: rgb(var(--color-primary-400));
+}
+
+/* --------------------------------------------------------------------------
+   8. Experience Page — Centered Editorial Measure & Aligned Columns
+   -------------------------------------------------------------------------- */
+.blox-resume-experience .max-w-prose,
+.blox-resume-skills .max-w-prose {
+  max-width: 780px;
+  width: 100%;
+}
+
+.blox-resume-experience .w-100 {
+  width: 100%;
+}
+
+.blox-resume-experience ol {
+  margin-top: 1.25rem;
+}
+
+.blox-resume-experience ol > li {
+  margin-bottom: 2rem;
+}
+
+.blox-resume-experience ol > li:last-child {
+  margin-bottom: 0;
+}
+
+.blox-resume-experience time {
+  font-family: var(--font-mono-tech);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+}
+
+.blox-resume-experience .prose {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  max-width: 68ch;
+}
+
+.blox-resume-experience .prose ul {
+  margin-top: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.blox-resume-experience .prose li {
+  margin-top: 0.2rem;
+  margin-bottom: 0.2rem;
+}
+
+.blox-resume-skills .lg\:flex-row {
+  align-items: flex-start !important;
+  gap: 2.25rem 3rem !important;
+  margin-top: 1rem;
+}
+
+.blox-resume-skills .text-xl {
+  font-family: var(--font-editorial);
+  font-weight: 500;
+  font-size: 1.32rem;
+  letter-spacing: -0.015em;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--hairline-light);
+}
+
+html.dark .blox-resume-skills .text-xl {
+  border-bottom-color: var(--hairline-dark);
+}
+
+.blox-resume-skills .skills-content {
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
+}
+
+.blox-resume-skills .skills-description {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ink-muted-light);
+  margin-top: 0.15rem;
+}
+
+html.dark .blox-resume-skills .skills-description {
+  color: var(--ink-muted-dark);
+}
+
+/* --------------------------------------------------------------------------
+   9. Quiet Editorial Footer Colophon
+   -------------------------------------------------------------------------- */
+.page-footer footer {
+  margin-top: 4.5rem;
+  padding-top: 1.75rem;
+  padding-bottom: 1.25rem;
+  border-top: 1px solid var(--hairline-light);
+  color: var(--ink-muted-light);
+  font-size: 0.82rem;
+}
+
+html.dark .page-footer footer {
+  border-top-color: var(--hairline-dark);
+  color: var(--ink-muted-dark);
+}
+
+.page-footer footer .powered-by {
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+
+.page-footer footer .powered-by a {
+  white-space: nowrap;
+}
+
+.page-footer footer .powered-by:last-child {
+  font-size: 0.74rem;
+  opacity: 0.62;
+  margin-top: 0.65rem;
 }

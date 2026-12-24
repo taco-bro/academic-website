@@ -30,6 +30,10 @@
       </div>
     {{ else }}
       <div class="jb-thumb jb-thumb-plate" aria-hidden="true">
+        <svg class="jb-plate-wave" viewBox="0 0 180 42" fill="none" preserveAspectRatio="none">
+          <path d="M0 24 Q 22 8, 45 22 T 90 20 T 135 24 T 180 16" stroke="currentColor" stroke-width="1.25" opacity="0.26" />
+          <path d="M0 31 Q 22 18, 45 29 T 90 27 T 135 30 T 180 23" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.18" />
+        </svg>
         <span class="jb-plate-kicker">{{ $item.Params.venue_badge | default ($year | default "Paper") }}</span>
         {{ with $item.Params.teaser_label }}
           <span class="jb-plate-label">{{ . }}</span>
@@ -48,16 +52,16 @@
     </div>
 
     <div class="jb-venue">
-      {{ if $item.Params.publication_short }}
+      {{- if $item.Params.publication_short -}}
         {{- $item.Params.publication_short | markdownify -}}
-      {{ else if $item.Params.publication }}
+      {{- else if $item.Params.publication -}}
         {{- $item.Params.publication | markdownify -}}
-      {{ else if $item.Params.event }}
+      {{- else if $item.Params.event -}}
         {{- $item.Params.event | markdownify -}}
-      {{ end }}
-      {{ if and $year (not (in ($item.Params.publication | default "") $year)) }}
+      {{- end -}}
+      {{- if and $year (not (in ($item.Params.publication | default "") $year)) -}}
         <span class="jb-year">, {{ $year }}</span>
-      {{ end }}
+      {{- end -}}
     </div>
 
     {{ with $item.Params.tldr }}

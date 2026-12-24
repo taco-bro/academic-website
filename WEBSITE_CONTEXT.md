@@ -92,6 +92,7 @@
 
 ## 7. 变更记录
 
+- **2026-12-24（全站视觉精修与细节打磨）**：基于线上桌面/移动端与深浅双模式实测结果完成新一轮排版与细节精修：修复移动端导航栏两行折行并统一深浅模式顶栏背景与链接对比度；消除首页 `Publications` / `Talks & Presentations` 标题下方过大空白与年份逗号前多余空格；为无缩略图论文铭牌（`.jb-thumb-plate`）补齐声波线条装饰样式，柔化深色模式下白底科研插图反差并修复 ASPACC 2025 缩略图裁切，统一按钮大小写风格；将 `Experience` 页统一为 `Newsreader` 编辑部衬线标题、居中 `780px` 阅读宽度并修复 `Technical Skills` 与 `Hobbies` 双栏顶部对齐；优化 `Notes` 页主题标签左对齐双列网格、精简 Dowling (1999) 重复引用、修复移动端窗口缩放侧栏溢出，并在 `interactive.html` 中新增 Giscus 评论区深浅色实时同步；最后收束全站页脚细线与视觉层级。
 - **2026-12-24（恢复原版 About Me 并暂时隐藏 Research 页）**：将 `content/authors/admin/_index.md` 的 `About Me` 完整还原为原始文案；通过 `config/_default/menus.yaml` 注释导航项与 `content/research.md` 设置 `draft: true` 暂时隐藏 Research 页面（源码与插画资产保留，后续随时可重新上线）。
 - **2026-12-24（Research 插画重绘为 Nature 精密科学风格）**：按站长审美偏好，将 `Research` 页全部 3 张定制插画由水彩手绘重绘为 ***Nature* / *Nature Energy* / *Nature Photonics*** 精密科学 3D 剖视与光学实验制图风格（纯白 `#FFFFFF` 净底、金属/石英玻璃物理质感、零文字防乱码），并同步更新画框背景与图注。
 - **2026-12-24（Research 页 Nano Banana 定制科研水彩插画升级）**：使用 Nano Banana 绘制 3 张风格统一的手绘墨线水彩科研插画（顶部热声燃烧管主视觉、热声反馈循环图、532 nm 激光片光 Mie 散射诊断光路图），并升级 `content/research.md` 排版：顶部全宽插画与衬线导语、自激振荡区采用“反馈循环插画 + 竖屏 OH* 实验视频”双栏并排（`.research-split`），与原有两枚可爱物理微动画和学术机理图形成完整个人视觉叙事。

@@ -400,9 +400,39 @@
     requestAnimationFrame(tick);
   }
 
+  // 4. Keep Giscus comment widget synchronized with site light/dark mode
+  function syncGiscusTheme() {
+    var iframe = document.querySelector('iframe.giscus-frame');
+    if (!iframe || !iframe.contentWindow) return;
+    var isDark = document.documentElement.classList.contains('dark');
+    iframe.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: isDark ? 'dark_dimmed' : 'light' } } },
+      'https://giscus.app'
+    );
+  }
+
+  function initGiscusThemeSync() {
+    if (!document.querySelector('.giscus, script[src*="giscus.app"]')) return;
+    var observer = new MutationObserver(function () {
+      syncGiscusTheme();
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
+    window.addEventListener('message', function (event) {
+      if (event.origin === 'https://giscus.app') {
+        syncGiscusTheme();
+      }
+    });
+    setTimeout(syncGiscusTheme, 800);
+    setTimeout(syncGiscusTheme, 2000);
+  }
+
   function boot() {
     initFlameToy();
     initVFlameToy();
+    initGiscusThemeSync();
   }
 
   if (document.readyState === 'loading') {
