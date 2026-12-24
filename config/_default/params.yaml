@@ -58,7 +58,7 @@ features:
       repo_id: 'R_kgDOPda-dw'
       category: 'General'
       category_id: 'DIC_kwDOPda-d84CuPf4'
-      theme: preferred_color_scheme
+      theme: light
       language_code: en
       mapping: pathname
     disqus:
