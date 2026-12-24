@@ -1620,6 +1620,10 @@ html.dark .rt-date {
   color: #0f172a;
 }
 
+.prose h3.rt-title:last-child {
+  margin-bottom: 0 !important;
+}
+
 html.dark .prose h3.rt-title {
   color: #f8fafc;
 }

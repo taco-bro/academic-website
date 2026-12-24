@@ -58,7 +58,6 @@ commentable: false
         <span class="rt-date">2026 · Hong Kong</span>
       </div>
       <h3 class="rt-title">New Chapter at PolyU</h3>
-      <p class="rt-desc">Beginning PhD life at The Hong Kong Polytechnic University — new lab, harbour walks, coffee stops, and a fresh lens on lean hydrogen flames and unsteady flow physics.</p>
     </div>
   </article>
   <article class="rt-node rt-node-research" data-track="research">
@@ -95,18 +94,6 @@ commentable: false
     </div>
   </article>
   <div class="rt-year-marker" data-rt-year><span>2025</span></div>
-  <article class="rt-node rt-node-life" data-track="life">
-    <div class="rt-node-dot" aria-hidden="true"></div>
-    <svg class="rt-branch" viewBox="0 0 48 24" fill="none" aria-hidden="true"><path d="M0 12 C 18 12, 26 12, 48 12" stroke="currentColor" stroke-width="1.5" /></svg>
-    <div class="rt-card">
-      <div class="rt-meta">
-        <span class="rt-tag">Life</span>
-        <span class="rt-date">2025 · Wanderings</span>
-      </div>
-      <h3 class="rt-title">Pigeons, Streets &amp; Light Between Experiments</h3>
-      <p class="rt-desc">Away from high-speed cameras and microphones — chasing quiet street light with a camera, hiking ridge trails, and making friends with every cat along the way.</p>
-    </div>
-  </article>
   <article class="rt-node rt-node-research" data-track="research">
     <div class="rt-node-dot" aria-hidden="true"></div>
     <svg class="rt-branch" viewBox="0 0 48 24" fill="none" aria-hidden="true"><path d="M48 12 C 30 12, 22 12, 0 12" stroke="currentColor" stroke-width="1.5" /></svg>
@@ -148,24 +135,8 @@ commentable: false
         <span class="rt-date">2023 – 2026 · Shenzhen</span>
       </div>
       <h3 class="rt-title">SUSTech Campus, Lab Nights &amp; Teaching</h3>
-      <p class="rt-desc">Three formative years in Shenzhen — aligning 532 nm laser sheets, TAing Theoretical Mechanics and Engineering Mathematics, and unwinding on weekend hikes.</p>
       <div class="rt-links">
         <a class="rt-link" href="/experience/">Full experience &rarr;</a>
-      </div>
-    </div>
-  </article>
-  <article class="rt-node rt-node-research" data-track="research">
-    <div class="rt-node-dot" aria-hidden="true"></div>
-    <svg class="rt-branch" viewBox="0 0 48 24" fill="none" aria-hidden="true"><path d="M48 12 C 30 12, 22 12, 0 12" stroke="currentColor" stroke-width="1.5" /></svg>
-    <div class="rt-card">
-      <div class="rt-meta">
-        <span class="rt-tag">Research</span>
-        <span class="rt-date">2023 – 2024 · Foundations</span>
-      </div>
-      <h3 class="rt-title"><a href="/notes/">G-Equation Kinematics &amp; Acoustic Impedance Notes</a></h3>
-      <p class="rt-desc">Built analytical intuition from the ground up — deriving flame-front kinematics following Dowling (1999), Helmholtz resonator impedance, and numerical solvers for the forced Burgers equation.</p>
-      <div class="rt-links">
-        <a class="rt-link" href="/notes/">Browse notes &rarr;</a>
       </div>
     </div>
   </article>
