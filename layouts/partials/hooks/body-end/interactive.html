@@ -448,6 +448,14 @@
       var progress = (anchor - rect.top) / Math.max(1, rect.height);
       progress = Math.max(0.04, Math.min(1, progress));
       fill.style.transform = 'scaleY(' + progress.toFixed(4) + ')';
+
+      nodes.forEach(function (n) {
+        if (!n.hidden && !n.classList.contains('is-visible')) {
+          if (n.getBoundingClientRect().top < vh * 0.96) {
+            n.classList.add('is-visible');
+          }
+        }
+      });
     }
 
     var ticking = false;
