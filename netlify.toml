@@ -19,3 +19,15 @@
   package = "netlify-plugin-hugo-cache-resources"
   [plugins.inputs]
     debug = true
+
+# Temporary maintenance mode — remove or comment out the two [[redirects]] blocks below to restore public access
+[[redirects]]
+  from = "/maintenance.html"
+  to = "/maintenance.html"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/maintenance.html"
+  status = 503
+  force = true

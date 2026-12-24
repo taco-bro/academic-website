@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Temporarily Offline — Weiyuan Liang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --hairline: rgba(15, 23, 42, 0.1);
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.1);
+      --accent-ring: rgba(5, 150, 105, 0.35);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --surface: rgba(30, 41, 59, 0.55);
+        --ink: #f8fafc;
+        --muted: #94a3b8;
+        --hairline: rgba(148, 163, 184, 0.18);
+        --accent: #34d399;
+        --accent-soft: rgba(52, 211, 153, 0.14);
+        --accent-ring: rgba(52, 211, 153, 0.4);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      padding: 2.4rem 2.2rem 2rem;
+      border-radius: 1rem;
+      border: 1px solid var(--hairline);
+      background-color: var(--surface);
+      overflow: hidden;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.22rem 0.62rem;
+      border-radius: 9999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: var(--accent);
+    }
+
+    h1 {
+      margin: 1.15rem 0 0.75rem;
+      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-optical-sizing: auto;
+      font-weight: 500;
+      font-size: clamp(1.65rem, 4vw, 2.05rem);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .wave {
+      display: block;
+      width: 100%;
+      height: 36px;
+      margin: 1.65rem 0 1.25rem;
+      color: var(--accent);
+    }
+
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--hairline);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .links a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 1px;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .links a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent-ring);
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 1.85rem 1.4rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <div class="kicker">
+      <span class="pulse" aria-hidden="true"></span>
+      <span>Under Maintenance</span>
+    </div>
+
+    <h1>Temporarily Offline for Updates</h1>
+
+    <p>
+      Weiyuan Liang's personal academic website is currently paused for updates and will be back online shortly. Thank you for your patience.
+    </p>
+
+    <svg class="wave" viewBox="0 0 480 36" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 18 Q 30 4, 60 18 T 120 18 T 180 18 T 240 18 T 300 18 T 360 18 T 420 18 T 480 18" stroke="currentColor" stroke-width="1.35" opacity="0.45" />
+      <path d="M0 24 Q 30 12, 60 24 T 120 24 T 180 24 T 240 24 T 300 24 T 360 24 T 420 24 T 480 24" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.25" />
+    </svg>
+
+    <div class="footer">
+      <span>Weiyuan Liang · PolyU</span>
+      <nav class="links" aria-label="Academic profiles">
+        <a href="https://scholar.google.com/citations?user=WCrgtjoAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        <a href="https://orcid.org/0009-0004-6232-9765" target="_blank" rel="noopener">ORCID</a>
+        <a href="https://github.com/taco-bro" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </main>
+</body>
+</html>

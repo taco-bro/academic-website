@@ -93,6 +93,7 @@
 
 ## 7. 变更记录
 
+- **2026-12-24（启用临时维护页暂停公开访问）**：新增独立无外部依赖的 `static/maintenance.html` 并在 `netlify.toml` 中通过 `[[redirects]]`（`/* -> /maintenance.html`, `status = 503`, `force = true`）启用全站临时维护模式；所有站点内容与页面完整保留，恢复开放只需注释或删除 `netlify.toml` 末尾的两个 `[[redirects]]` 区块即可。
 - **2026-12-24（新增 Journey 双轨纵向滚动研究与生活树）**：新增 `content/journey.md` 并在主导航启用 `Journey`（`Bio / Papers / Journey / Experience / Notes`）；采用“左支翡翠绿科研 Highlight + 右支暖琥珀生活切片”的双轨纵向树布局，中轴随页面滚动实时向下生长，支持 `All / Research / Life` 一键筛选（单轨模式下自动居中收束为单轴树）与移动端单列自适应，完整适配深浅双模式与 `prefers-reduced-motion`。
 - **2026-12-24（全站视觉精修与细节打磨）**：基于线上桌面/移动端与深浅双模式实测结果完成新一轮排版与细节精修：修复移动端导航栏两行折行并统一深浅模式顶栏背景与链接对比度；消除首页 `Publications` / `Talks & Presentations` 标题下方过大空白与年份逗号前多余空格；为无缩略图论文铭牌（`.jb-thumb-plate`）补齐声波线条装饰样式，柔化深色模式下白底科研插图反差并修复 ASPACC 2025 缩略图裁切，统一按钮大小写风格；将 `Experience` 页统一为 `Newsreader` 编辑部衬线标题、居中 `780px` 阅读宽度并修复 `Technical Skills` 与 `Hobbies` 双栏顶部对齐；优化 `Notes` 页主题标签左对齐双列网格、精简 Dowling (1999) 重复引用、修复移动端窗口缩放侧栏溢出，并在 `interactive.html` 中新增 Giscus 评论区深浅色实时同步；最后收束全站页脚细线与视觉层级。
 - **2026-12-24（恢复原版 About Me 并暂时隐藏 Research 页）**：将 `content/authors/admin/_index.md` 的 `About Me` 完整还原为原始文案；通过 `config/_default/menus.yaml` 注释导航项与 `content/research.md` 设置 `draft: true` 暂时隐藏 Research 页面（源码与插画资产保留，后续随时可重新上线）。
