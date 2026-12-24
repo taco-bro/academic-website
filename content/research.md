@@ -15,7 +15,7 @@ commentable: true
 
 <figure class="research-hero-art">
   <div class="research-art-frame">
-    <img src="/uploads/Images/research-hero-thermoacoustics.jpg" alt="Ink and watercolor illustration of acoustic waves coupling with a micro-mix hydrogen flame inside a glass combustor" />
+    <img src="/uploads/Images/research-hero-thermoacoustics.jpg" alt="Nature-style scientific cutaway illustration of acoustic waves coupling with a micro-mix hydrogen flame inside a quartz combustor" />
   </div>
 </figure>
 
@@ -147,9 +147,9 @@ When unsteady heat release falls in phase with pressure oscillations, the flame 
 <div class="research-split">
   <figure class="research-split-art">
     <div class="research-art-frame">
-      <img src="/uploads/Images/research-rayleigh-loop.jpg" alt="Ink and watercolor diagram of the thermoacoustic feedback loop connecting flow perturbations, unsteady flame heat release, and acoustic waves" loading="lazy" />
+      <img src="/uploads/Images/research-rayleigh-loop.jpg" alt="Scientific schematic of the thermoacoustic feedback loop connecting nozzle flow perturbations, unsteady hydrogen flame heat release, and acoustic pressure waves" loading="lazy" />
     </div>
-    <figcaption><strong>The Feedback Dance.</strong> Flow &amp; mixture perturbations → unsteady heat release → acoustic ripples feeding back upstream.</figcaption>
+    <figcaption><strong>Thermoacoustic Feedback Loop.</strong> Flow &amp; mixture perturbations → unsteady heat release → acoustic pressure waves feeding back upstream.</figcaption>
   </figure>
 
   <figure class="research-media research-split-video">
@@ -171,9 +171,9 @@ To see the exact shape of a moving flame front, a 532 nm laser sheet slices thro
 
 <figure class="research-figure">
   <div class="research-art-frame">
-    <img src="/uploads/Images/research-laser-diagnostics.jpg" alt="Ink and watercolor cutaway illustration of a 532 nm green laser sheet slicing a hydrogen V-flame for high-speed Mie scattering imaging" loading="lazy" />
+    <img src="/uploads/Images/research-laser-diagnostics.jpg" alt="Precision 3D laboratory schematic of a 532 nm green laser sheet slicing a hydrogen V-flame for 10 kHz Mie scattering imaging" loading="lazy" />
   </div>
-  <figcaption><strong>Optical Bench Sketch.</strong> A 532 nm green laser sheet illuminates seeded unburned gas around a rod-stabilized V-flame for 10 kHz imaging.</figcaption>
+  <figcaption><strong>Optical Diagnostics Setup.</strong> A 532 nm green laser sheet illuminates seeded unburned gas around a rod-stabilized V-flame for 10 kHz high-speed imaging.</figcaption>
 </figure>
 
 <div id="vflame-toy" class="cute-lab cute-lab-compact" role="button" tabindex="0" aria-label="Interactive V-flame animation. Click to send an acoustic puff upward.">

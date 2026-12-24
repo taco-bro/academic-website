@@ -790,16 +790,16 @@ html.dark .research-lead {
 }
 
 .research-art-frame {
-  background-color: #f9faf8;
+  background-color: #ffffff;
   border: 1px solid var(--hairline-light);
-  border-radius: 0.9rem;
+  border-radius: 0.85rem;
   overflow: hidden;
-  box-shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 6px 22px rgba(15, 23, 42, 0.05);
 }
 
 html.dark .research-art-frame {
-  background-color: #f4f6f4;
-  border-color: rgba(148, 163, 184, 0.28);
+  background-color: #ffffff;
+  border-color: rgba(148, 163, 184, 0.26);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
 }
 
